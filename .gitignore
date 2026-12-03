@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+.env*
+!.env.example
+.vercel
+next-env.d.ts
+*.tsbuildinfo
+# build copy; the source of truth is resume/Surya-Shreevathsa-Resume.pdf
+public/Surya-Shreevathsa-Resume.pdf

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Surya Shreevathsa K. S. - Resume</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Helvetica Neue", Arial, "Liberation Sans", sans-serif; font-size: 9.6pt; line-height: 1.36; color: #101828; margin: 0; }
+  h1 { font-size: 20pt; margin: 0 0 1pt; letter-spacing: 0.2pt; }
+  .role { font-size: 10.5pt; color: #1D4ED8; font-weight: 600; margin-bottom: 3pt; }
+  .contact { font-size: 9.2pt; color: #344054; margin-bottom: 8pt; }
+  .contact a { color: #1D4ED8; text-decoration: none; }
+  h2 { font-size: 10pt; letter-spacing: 0; color: #1D4ED8; border-bottom: 1px solid #B45309; padding-bottom: 1.5pt; margin: 9pt 0 4pt; }
+  p { margin: 0 0 3pt; }
+  ul { margin: 2pt 0 4pt 13pt; padding: 0; }
+  li { margin-bottom: 1.5pt; }
+  .row { display: flex; justify-content: space-between; gap: 8pt; }
+  .row b { font-weight: 700; }
+  .date { color: #475467; white-space: nowrap; }
+  .item { margin-bottom: 5pt; break-inside: avoid; }
+  .muted { color: #475467; }
+  a { color: #1D4ED8; text-decoration: none; }
+</style>
+</head>
+<body>
+<h1>Surya Shreevathsa K. S.</h1>
+<div class="role">Embedded Systems Engineer and Software Developer</div>
+<div class="contact">
+  <a href="mailto:suryashreevathsa11@gmail.com">suryashreevathsa11@gmail.com</a> |
+  <a href="https://www.linkedin.com/in/surya-shreevathsa">linkedin.com/in/surya-shreevathsa</a> |
+  <a href="https://github.com/surya-shreevathsa11">github.com/surya-shreevathsa11</a>
+</div>
+<div class="role" style="margin-top:-4pt;color:#b45309;font-size:9.6pt">Open to freelance, contract and full-time roles</div>
+
+<h2>Summary</h2>
+<p>Embedded Systems Engineer at Meen Motors, owning the electronics and firmware for an electric vehicle prototype. I work between hardware and software: firmware that is safe by default, tools that make hardware easier to test, and the occasional circuit board when a project needs one. I also run Vara, a small studio building booking software and websites for hospitality clients, and publish open-source developer tools. Available for freelance projects: websites and booking software, full-stack web apps, embedded firmware, custom PCB design and prototyping, developer tools, and technical SEO basics for websites I build.</p>
+
+<h2>Skills</h2>
+<ul>
+  <li><b>Firmware:</b> C++ (modular, PlatformIO), Arduino framework, ESP-IDF, ESP32 and ESP32-S3, Teensy; hardware watchdog recovery; USB serial protocols; structured telemetry</li>
+  <li><b>Buses and peripherals:</b> UART, I2C, SPI, USB CDC, BLE</li>
+  <li><b>Software:</b> Python, TypeScript and JavaScript, React, Node and Express, MongoDB, FastAPI, Next.js</li>
+  <li><b>Tooling:</b> Git, Docker, Linux (Ubuntu), Python serial and flashing tools</li>
+  <li><b>Hardware (supporting):</b> KiCad schematic and PCB design, hand soldering, FreeCAD enclosures, bench bring-up and debugging, BOM and sourcing</li>
+  <li><b>Languages:</b> English (fluent), Kannada, Hindi</li>
+</ul>
+
+<h2>Experience</h2>
+<div class="item">
+  <div class="row"><b>Embedded Systems Engineer, Meen Motors</b><span class="date">Oct 2025 to present</span></div>
+  <div class="row muted"><span>Embedded Systems Intern, Meen Motors</span><span class="date">Jun 2025 to Oct 2025</span></div>
+  <ul>
+    <li>Own the electronics and firmware for the Meen Vel retro EV prototype; sole electronics owner from May 2026.</li>
+    <li>Write the vehicle controller firmware and the supporting tools that connect the vehicle to an in-car computer.</li>
+    <li>Take boards from design through fabrication, assembly and in-vehicle testing; keep documentation current so the next build starts from facts.</li>
+    <li>Work with product, software and mechanical teammates so electronics, mounts and enclosures stay aligned.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><b>Freelance Software Engineer and Founder, Vara</b><span class="date">Jan 2026 to present</span></div>
+  <ul>
+    <li>Founded Vara, a studio for hospitality clients: requirements through launch, SEO and websites.</li>
+    <li>Built Varalabs, a booking platform (React, Express, MongoDB, Razorpay, Google sign-in) with a live API and several property websites on top of it.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><b>Intern, Hindustan Aeronautics Limited (HAL)</b><span class="date">Oct 2023 to Nov 2023</span></div>
+  <ul>
+    <li>Observed line-replaceable-unit testing and cockpit avionics validation procedures in a defence manufacturing environment.</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+<div class="item">
+  <div class="row"><b>Varalabs booking platform</b><span class="date">2026</span></div>
+  <ul><li>Multi-property booking platform with guest and admin dashboards, online payments, sign-in, image and email services, and a shared API behind several live property sites. React, Express, MongoDB, Razorpay, Google OAuth, Cloudinary.</li></ul>
+</div>
+<div class="item">
+  <div class="row"><b>CloGem</b> <span class="date"><a href="https://github.com/surya-shreevathsa11/CloGem">github.com/surya-shreevathsa11/CloGem</a> | 2026</span></div>
+  <ul><li>Open-source multi-agent coding CLI with a draft, review and improve loop, retrieval over code symbols for cross-file context, and Docker-based test and lint validation.</li></ul>
+</div>
+<div class="item">
+  <div class="row"><b>PlanOS-Z</b><span class="date">Prototype</span></div>
+  <ul><li>Runtime in C on Zephyr (ESP32 target) with a Python toolchain. The device re-checks timing, resource and permission rules itself, rejects bad job packs up front, and records a replayable trace. 114 host tests and simulator CI; not yet flashed on hardware.</li></ul>
+</div>
+<div class="item">
+  <div class="row"><b>ClipGem and Pixii Market Intel</b><span class="date">Personal projects</span></div>
+  <ul>
+    <li>ClipGem: command-line tool that generates and edits videos of up to 60 seconds from natural-language instructions, using Hyperframes and FFmpeg.</li>
+    <li>Pixii: FastAPI and Next.js app that gathers competitor data and turns it into a written analysis; deployed on Render and Vercel.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><b>Meen Vel vehicle controller firmware and electronics</b><span class="date">Meen Motors, 2025 to 2026</span></div>
+  <ul>
+    <li>Firmware that makes sure only an authorised owner can start the vehicle, keeps drive power off whenever conditions are unsafe, runs the vehicle's lighting, and reports vehicle state to an in-car computer.</li>
+    <li>Custom boards for the vehicle, designed in KiCad, fabricated, hand-assembled and fitted with 3D-printed enclosures. Full vehicle harness wiring is in progress.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><b>Electric go-kart design</b><span class="date"><a href="https://drive.google.com/file/d/1vRq0u3y2hUcZshZusirmt7LnI9WqUb_P/view?usp=drivesdk">Project report</a> | 2025</span></div>
+  <ul><li>Designed a custom battery pack and the high-voltage and low-voltage layout with safety interlocks so high voltage only comes on after the low-voltage side is live; validated performance in simulation; the prototype was built and driven.</li></ul>
+</div>
+
+<h2>Education</h2>
+<div class="item">
+  <div class="row"><b>B.E. in Electrical and Electronics Engineering, The National Institute of Engineering</b><span class="date">2021 to 2025</span></div>
+  <p class="muted">Power electronics, electrical machines, analog and digital electronics, circuits, embedded systems.</p>
+  <div class="row"><span>Class XII (CBSE), Jawahar Navodaya Vidyalaya</span><span class="date">2020 to 2021</span></div>
+</div>
+
+<h2>Certifications</h2>
+<ul>
+  <li>Embedded Systems Certification Course: Embedded C, 8051, Arduino and Simulation - ASDC (DIY Guru), 2026</li>
+  <li>Electric Vehicle Essentials 1 and 2 - ASDC (DIY Guru), 2025</li>
+  <li>Electronics and Circuit Design for EV Application - ASDC (DIY Guru), 2025</li>
+  <li>Introduction to the Internet of Things and Embedded Systems - UC Irvine (Coursera), 2024</li>
+  <li>Sensor and Sensor Circuit - University of Colorado Boulder (Coursera), 2023</li>
+</ul>
+
+<h2>Volunteering</h2>
+<div class="row"><span>Volunteer, Clean Fuels 2022 International Conclave (CREST, NIE): guest registrations, logistics and awareness sessions</span><span class="date">Sep 2022 to Nov 2022</span></div>
+</body>
+</html>
