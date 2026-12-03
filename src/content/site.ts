@@ -54,6 +54,7 @@ export const seo = {
     "Embedded systems engineer and software developer, open to freelance, contract and full-time roles.",
   knowsAbout: [
     "Embedded firmware",
+    "C",
     "C++",
     "ESP32",
     "Teensy",
@@ -82,7 +83,7 @@ export const skills: { group: string; items: string }[] = [
   {
     group: "Firmware",
     items:
-      "C++ (modular, PlatformIO), Arduino framework, ESP-IDF, ESP32 and ESP32-S3, Teensy; hardware watchdog recovery; USB serial protocols; structured telemetry",
+      "C and C++ (modular, PlatformIO), Arduino framework, ESP-IDF, ESP32 and ESP32-S3, Teensy; hardware watchdog recovery; USB serial protocols; structured telemetry",
   },
   {
     group: "Buses and peripherals",

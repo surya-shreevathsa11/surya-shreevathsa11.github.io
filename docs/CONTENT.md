@@ -25,7 +25,7 @@ Buttons: Download resume | Email me
 Embedded Systems Engineer at Meen Motors, where I own the electronics and firmware for an electric vehicle prototype. I like work that sits between hardware and software: firmware that has to be safe by default, tools that make hardware easier to test, and the occasional circuit board when a project needs one. Outside that, I run Vara, a small studio that builds booking software and websites for hospitality clients, and I publish open-source developer tools.
 
 ## Skills (software and firmware first)
-- Firmware: C++ (modular, PlatformIO), Arduino framework, ESP-IDF, ESP32 and ESP32-S3, Teensy; hardware watchdog recovery; USB serial protocols; structured telemetry
+- Firmware: C and C++ (modular, PlatformIO), Arduino framework, ESP-IDF, ESP32 and ESP32-S3, Teensy; hardware watchdog recovery; USB serial protocols; structured telemetry
 - Buses and peripherals: UART, I2C, SPI, USB CDC, BLE
 - Software: Python, TypeScript and JavaScript, React, Node and Express, MongoDB, FastAPI, Next.js
 - Tooling: Git, Docker, Linux (Ubuntu), Python serial and flashing tools
