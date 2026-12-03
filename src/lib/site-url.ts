@@ -1,5 +1,5 @@
 // Resolve the public site URL once for metadata, robots, sitemap and JSON-LD.
-// Priority: explicit NEXT_PUBLIC_SITE_URL, then Vercel's production URL, then localhost (local builds only).
+// Priority: NEXT_PUBLIC_SITE_URL, then localhost (local builds only).
 
 function normalise(raw: string, source: string): string {
   let url: URL;
@@ -22,10 +22,7 @@ function resolveSiteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL;
   if (explicit) return normalise(explicit.trim(), "NEXT_PUBLIC_SITE_URL");
 
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  if (vercel) return normalise(`https://${vercel}`, "VERCEL_PROJECT_PRODUCTION_URL");
-
-  if (process.env.VERCEL) {
+  if (process.env.GITHUB_ACTIONS) {
     throw new Error(
       "Set NEXT_PUBLIC_SITE_URL so canonical, Open Graph and sitemap URLs are correct.",
     );

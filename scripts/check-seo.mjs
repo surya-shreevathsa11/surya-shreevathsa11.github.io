@@ -52,7 +52,7 @@ const robots = read("robots.txt");
 const sitemap = read("sitemap.xml");
 
 const count = (re, s = html) => (s.match(re) || []).length;
-const strict = Boolean(process.env.VERCEL || process.env.CHECK_PROD);
+const strict = Boolean(process.env.GITHUB_ACTIONS || process.env.CHECK_PROD);
 
 // ---- head tags ----
 check(count(/<h1[\s>]/g) === 1, "page must have exactly one <h1>");

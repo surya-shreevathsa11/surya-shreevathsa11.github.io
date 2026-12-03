@@ -25,26 +25,36 @@ The source is `resume/resume.html`. To rebuild the PDF, print that HTML to `resu
 
 `og/og-card.html` is the source for `public/og.png` (1200x630). It reads the portrait from `public/surya-portrait.jpg`. Render it with a headless Chromium at a 1200x630 window and save the screenshot over `public/og.png`.
 
-## Deploy to Vercel
+## Deploy to GitHub Pages
 
-Use Node 22 or newer (`engines` in `package.json`, `.nvmrc`). The post-build SEO check imports `src/content/site.ts` using Node's built-in TypeScript support, which needs Node 22.18 or newer. In Vercel, set Project Settings, General, Node.js Version to 22.x or 24.x.
+The site is deployed by `.github/workflows/deploy.yml` on every push to `main`: it runs `npm ci`, `npm run build` (which includes the SEO checks) and publishes `out/`.
 
-1. Push this folder to a Git repository and import it in Vercel (framework: Next.js; output is static).
-2. Set the environment variable `NEXT_PUBLIC_SITE_URL` to the final public URL, for example `https://yourname.us.kg`. It is used for canonical, Open Graph and sitemap URLs.
-3. Add your custom domain under Project Settings, Domains, and follow the DNS records Vercel shows.
+One-time setup:
+
+1. Create a public repository named `surya-shreevathsa11.github.io`. That name makes GitHub Pages serve the site at the root, `https://surya-shreevathsa11.github.io/`.
+2. In the repository, go to Settings, Pages, and set Source to **GitHub Actions**.
+3. Optional: add the repository variable `NEXT_PUBLIC_SITE_URL` (Settings, Secrets and variables, Actions, Variables) once you have a custom domain, for example `https://surya-shreevathsa.us.kg`. Without it, the build uses `https://surya-shreevathsa11.github.io`. The value must be an origin: `https://`, no path.
+
+The build uses Node 22 from `.nvmrc`. The post-build SEO check imports `src/content/site.ts` with Node's built-in TypeScript support, so it needs Node 22.18 or newer.
+
+GitHub Pages cannot set custom response headers, so the security headers from the earlier `vercel.json` do not apply. The `llms.txt` file is served as `text/plain` from its `.txt` extension.
 
 ## Custom domain from DigitalPlat FreeDomain
 
-DigitalPlat FreeDomain only registers the name and delegates it to external nameservers. It has no DNS record editor and no hosting, so DNS records must be created in an external DNS service (the FreeDomain guide uses Cloudflare as its example).
+Steps follow the DigitalPlat tutorial in https://github.com/DigitalPlatDev/FreeDomain (`documents/tutorial/platform/1.2-domain-registration.md` and `1.3-connect-nameservers.md`).
 
-1. Create a free account with an external DNS service (for example Cloudflare) and add your full domain there as a new zone. Copy every nameserver hostname it assigns.
-2. Register the name at https://dash.domain.digitalplat.org/ (for example a `.us.kg` name) and enter those nameserver hostnames, never IP addresses, during registration or in the domain's nameserver settings.
-3. In Vercel, add the domain to the project (Project Settings, Domains) and note the exact DNS records it asks for.
-4. Create those records in the external DNS service. Vercel typically asks for an `A` record for the root domain and a `CNAME` for `www`. If you use Cloudflare, set these records to DNS only (grey cloud) so Vercel can issue the HTTPS certificate.
-5. Check delegation with `dig NS yourname.us.kg`, wait for propagation, and confirm that Vercel shows the domain as valid and HTTPS works.
-6. Set `NEXT_PUBLIC_SITE_URL` to the final URL and redeploy.
+DigitalPlat only registers the name and delegates it to external nameservers. It has no DNS record editor, so the records are created in a DNS service such as Cloudflare. Each account can register one free domain.
 
-Free `.us.kg` style domains can be flagged by some spam filters and may look less credible to some recruiters, so keep the `*.vercel.app` address as a fallback and check email deliverability if you use the domain for mail.
+1. Create a Cloudflare account and add the full domain (for example `surya-shreevathsa.us.kg`) as a zone. Copy both nameserver hostnames that Cloudflare assigns.
+2. In the DigitalPlat dashboard (https://dash.domain.digitalplat.org/), check the name and suffix availability, then register it. Enter the nameserver hostnames from step 1, not IP addresses. Check the notices and slot requirements on the dashboard first.
+3. In the Cloudflare zone, create these records, all set to **DNS only** (grey cloud):
+   - `A` for `@` to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153` (one record each)
+   - `CNAME` for `www` to `surya-shreevathsa11.github.io`
+4. In the repository, go to Settings, Pages, Custom domain, enter the domain, and wait for the DNS check to pass. Then enable **Enforce HTTPS**.
+5. Set the repository variable `NEXT_PUBLIC_SITE_URL` to `https://surya-shreevathsa.us.kg` and re-run the deploy workflow.
+6. Check delegation with `dig NS surya-shreevathsa.us.kg`. The answer must list the Cloudflare nameservers. Then check `dig A surya-shreevathsa.us.kg`.
+
+Free `.us.kg` style domains can be flagged by some spam filters and may look less credible to some recruiters, so keep the `surya-shreevathsa11.github.io` address as a fallback and check email deliverability if you use the domain for mail.
 
 ## SEO and structured data
 
@@ -61,10 +71,10 @@ Approach adapted from the Meen Labs SEO/AEO/GEO source of truth, scaled to a sin
   - a 404 page that is indexable or has a canonical or structured data
   - JSON-LD that does not parse, has an unresolved `@id`, or whose FAQ differs from the visible FAQ
   - a phone number, location, extra email, Meen implementation term or banned claim in the built pages, `llms.txt`, the resume source or the resume PDF text
-  - on Vercel only: any `localhost` URL or a non-https canonical
+  - in GitHub Actions only: any `localhost` URL or a non-https canonical
 
 After deploying:
-1. Set `NEXT_PUBLIC_SITE_URL` in Vercel to the exact final URL (including `https://`), then redeploy.
+1. Set the repository variable `NEXT_PUBLIC_SITE_URL` to the exact final URL (including `https://`), then re-run the deploy workflow.
 2. Add the site in Google Search Console and Bing Webmaster Tools, and submit `/sitemap.xml`.
 3. Run the Rich Results Test and the Schema Markup Validator on the live URL.
 4. Put the website URL in your LinkedIn and GitHub profiles. This helps search engines associate the three profiles with the same person.
