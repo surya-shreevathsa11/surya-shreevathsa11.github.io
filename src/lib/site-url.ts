@@ -7,7 +7,7 @@ function normalise(raw: string, source: string): string {
     url = new URL(raw);
   } catch {
     throw new Error(
-      `${source} must be a full URL such as https://yourname.us.kg (got "${raw}").`,
+      `${source} must be a full URL such as https://yourname.qd.je (got "${raw}").`,
     );
   }
   const local = url.hostname === "localhost" || url.hostname === "127.0.0.1";

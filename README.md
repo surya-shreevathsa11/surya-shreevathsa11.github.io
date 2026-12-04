@@ -33,7 +33,7 @@ One-time setup:
 
 1. Create a public repository named `surya-shreevathsa11.github.io`. That name makes GitHub Pages serve the site at the root, `https://surya-shreevathsa11.github.io/`.
 2. In the repository, go to Settings, Pages, and set Source to **GitHub Actions**.
-3. Optional: add the repository variable `NEXT_PUBLIC_SITE_URL` (Settings, Secrets and variables, Actions, Variables) once you have a custom domain, for example `https://surya-shreevathsa.us.kg`. Without it, the build uses `https://surya-shreevathsa11.github.io`. The value must be an origin: `https://`, no path.
+3. Optional: add the repository variable `NEXT_PUBLIC_SITE_URL` (Settings, Secrets and variables, Actions, Variables) once you have a custom domain, for example `https://suryashreevathsa.qd.je`. Without it, the build uses `https://surya-shreevathsa11.github.io`. The value must be an origin: `https://`, no path.
 
 The build uses Node 22 from `.nvmrc`. The post-build SEO check imports `src/content/site.ts` with Node's built-in TypeScript support, so it needs Node 22.18 or newer.
 
@@ -41,20 +41,19 @@ GitHub Pages cannot set custom response headers, so the security headers from th
 
 ## Custom domain from DigitalPlat FreeDomain
 
-Steps follow the DigitalPlat tutorial in https://github.com/DigitalPlatDev/FreeDomain (`documents/tutorial/platform/1.2-domain-registration.md` and `1.3-connect-nameservers.md`).
+The live domain is `suryashreevathsa.qd.je`, registered with DigitalPlat FreeDomain on the free domain slot. Its DNS records are managed in the DigitalPlat dashboard (Domains, the domain, DNS), not in Cloudflare.
 
-DigitalPlat only registers the name and delegates it to external nameservers. It has no DNS record editor, so the records are created in a DNS service such as Cloudflare. Each account can register one free domain.
+Records on the domain (all managed in DigitalPlat):
+- `A` for `@` to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`
+- `CNAME` for `www` to `surya-shreevathsa11.github.io.` (note the trailing dot, so the editor does not append the domain)
 
-1. Create a Cloudflare account and add the full domain (for example `surya-shreevathsa.us.kg`) as a zone. Copy both nameserver hostnames that Cloudflare assigns.
-2. In the DigitalPlat dashboard (https://dash.domain.digitalplat.org/), check the name and suffix availability, then register it. Enter the nameserver hostnames from step 1, not IP addresses. Check the notices and slot requirements on the dashboard first.
-3. In the Cloudflare zone, create these records, all set to **DNS only** (grey cloud):
-   - `A` for `@` to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153` (one record each)
-   - `CNAME` for `www` to `surya-shreevathsa11.github.io`
-4. In the repository, go to Settings, Pages, Custom domain, enter the domain, and wait for the DNS check to pass. Then enable **Enforce HTTPS**.
-5. Set the repository variable `NEXT_PUBLIC_SITE_URL` to `https://surya-shreevathsa.us.kg` and re-run the deploy workflow.
-6. Check delegation with `dig NS surya-shreevathsa.us.kg`. The answer must list the Cloudflare nameservers. Then check `dig A surya-shreevathsa.us.kg`.
+The custom domain is set in two places, and both must match:
+- `public/CNAME` contains `suryashreevathsa.qd.je`, so GitHub Pages serves the site from that name.
+- The repository variable `NEXT_PUBLIC_SITE_URL` is `https://suryashreevathsa.qd.je`, so canonical, Open Graph and sitemap URLs use it.
 
-Free `.us.kg` style domains can be flagged by some spam filters and may look less credible to some recruiters, so keep the `surya-shreevathsa11.github.io` address as a fallback and check email deliverability if you use the domain for mail.
+Check the records from public DNS with `dig A suryashreevathsa.qd.je` and `dig CNAME www.suryashreevathsa.qd.je`. Once the site serves HTTPS, enable **Enforce HTTPS** under Settings, Pages.
+
+Free domains can be flagged by some spam filters and may look less credible to some recruiters, so keep `surya-shreevathsa11.github.io` as a fallback and check email deliverability if you use the domain for mail.
 
 ## SEO and structured data
 
