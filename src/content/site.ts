@@ -374,10 +374,9 @@ export const faq: Faq[] = [
 
 export const portrait = {
   src: "/surya-illustration.webp",
-  depth: "/surya-portrait-depth.png",
   width: 838,
   height: 1056,
-  alt: "Flat illustration of Surya Shreevathsa, smiling, in a cream crew-neck sweater; it turns to follow your cursor",
+  alt: "Flat illustration of Surya Shreevathsa, smiling, in a cream crew-neck sweater",
 };
 
 export const heroPanel = {

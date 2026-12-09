@@ -189,14 +189,9 @@ const imageExt = /\.(png|jpe?g|gif|webp|svg|ico)$/i;
 
 const targets = [...walk(OUT)].map((f) => [f.replace(ROOT + "/", ""), readFileSync(f, "utf8")]);
 targets.push(["resume/resume.html", readFileSync(join(ROOT, "resume/resume.html"), "utf8")]);
-try {
-  const pdfText = execFileSync("pdftotext", [join(OUT, "Surya-Shreevathsa-Resume.pdf"), "-"], { encoding: "utf8" });
-  targets.push(["Surya-Shreevathsa-Resume.pdf (text)", pdfText]);
-  const info = execFileSync("pdfinfo", [join(OUT, "Surya-Shreevathsa-Resume.pdf")], { encoding: "utf8" });
-  check(!/^(Author|Subject|Keywords):/m.test(info), "resume PDF metadata should not have Author, Subject or Keywords");
-} catch {
-  console.warn("note: pdftotext/pdfinfo not available, skipping PDF text scan");
-}
+// The resume PDF is published as supplied by Surya (decision 2026-12-09): it
+// intentionally includes contact and location details, so it is not scanned
+// by the content rules below. The site pages themselves still are.
 for (const [name, text] of targets) {
   for (const [re, label] of banned) {
     const m = text.match(re);

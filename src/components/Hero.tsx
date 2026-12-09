@@ -1,5 +1,4 @@
 import { availability, heroPanel, identity, portrait } from "@/content/site";
-import PortraitTurn from "./PortraitTurn";
 import { ArrowIcon, Pill } from "./ui";
 
 const NAME = "SURYA";
@@ -44,7 +43,7 @@ export default function Hero() {
                 <span
                   key={i}
                   aria-hidden="true"
-                  style={{ transitionDelay: `${0.15 + i * 0.07}s` }}
+                  style={{ transitionDelay: `${i * 0.07}s` }}
                 >
                   {c}
                 </span>
@@ -59,21 +58,20 @@ export default function Hero() {
           </div>
 
           {/* portrait */}
-          <div className="hero-portrait pointer-events-none absolute inset-0 top-[90px] z-[1] flex items-end justify-center lg:right-[382px] lg:top-[6%] lg:justify-end">
-            <PortraitTurn
+          <div className="hero-portrait pointer-events-none absolute inset-0 top-[90px] z-[1] flex items-end justify-center lg:right-[382px] lg:top-[6%] lg:justify-start lg:pl-[min(14vw,200px)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               src={portrait.src}
-              depth={portrait.depth}
+              alt={portrait.alt}
               width={portrait.width}
               height={portrait.height}
-              alt={portrait.alt}
-              face={{ x: 0.51, y: 0.31 }}
-              strength={1.3}
-              className="h-[min(78%,560px)] sm:h-[min(86%,680px)] lg:h-full lg:max-h-[940px]"
+              fetchPriority="high"
+              className="h-[min(78%,560px)] sm:h-[min(86%,680px)] lg:h-full lg:max-h-[940px] w-auto object-contain object-bottom"
             />
           </div>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[42%] bg-gradient-to-b from-transparent to-[rgba(13,8,5,0.45)]"
+            className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(to_top,rgba(13,8,5,0.62)_0%,rgba(13,8,5,0.25)_26%,transparent_48%),radial-gradient(60%_45%_at_0%_100%,rgba(13,8,5,0.45),transparent_70%)]"
           />
 
           {/* lede */}

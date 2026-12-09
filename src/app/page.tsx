@@ -7,7 +7,6 @@ import ImageTrail from "@/components/ImageTrail";
 import InView from "@/components/InView";
 import Kite from "@/components/Kite";
 import Loader from "@/components/Loader";
-import PortraitTurn from "@/components/PortraitTurn";
 import ProjectVisual from "@/components/ProjectVisual";
 import ServicesList from "@/components/ServicesList";
 import SiteHeader from "@/components/SiteHeader";
@@ -750,14 +749,14 @@ export default function Home() {
           </InView>
           <InView className="rv hero relative flex min-h-[520px] items-end justify-center overflow-hidden rounded-[20px] lg:min-h-[640px]">
             <div className="hero-glow" aria-hidden="true" />
-            <PortraitTurn
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               src={portrait.src}
-              depth={portrait.depth}
+              alt=""
               width={portrait.width}
               height={portrait.height}
-              alt=""
-              face={{ x: 0.51, y: 0.31 }}
-              className="relative h-[92%] max-h-[600px]"
+              loading="lazy"
+              className="relative h-[92%] max-h-[600px] w-auto object-contain object-bottom"
             />
           </InView>
         </section>
