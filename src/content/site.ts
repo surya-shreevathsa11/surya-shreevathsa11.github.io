@@ -368,3 +368,154 @@ export const faq: Faq[] = [
     a: "Email suryashreevathsa11@gmail.com, or message me on LinkedIn (linkedin.com/in/surya-shreevathsa). My code is on GitHub (github.com/surya-shreevathsa11).",
   },
 ];
+
+// ---- Redesign content (layout modelled on a split-hero portfolio) ----
+// Every claim below is drawn from the content above; keep it that way.
+
+export const portrait = {
+  src: "/surya-illustration.webp",
+  depth: "/surya-portrait-depth.png",
+  width: 838,
+  height: 1056,
+  alt: "Flat illustration of Surya Shreevathsa, smiling, in a cream crew-neck sweater; it turns to follow your cursor",
+};
+
+export const heroPanel = {
+  // rendered as: Hi, I'm <em>Surya</em>. I build <em>firmware and software</em> that works in the real world.
+  traits: [
+    "Firmware that is safe by default",
+    "Web apps from requirements to launch",
+    "Schematic to a working board",
+  ],
+  proof: "Embedded engineer at Meen Motors · Founder of Vara",
+  availabilityNote: "Freelance · contract · full-time",
+};
+
+export const statement = {
+  lines: ["Most products break where", "hardware meets software."],
+  dim: "That's where I work.",
+};
+
+export const platforms: { name: string; kind: string }[] = [
+  { name: "ESP32", kind: "fw" },
+  { name: "Teensy", kind: "fw" },
+  { name: "Zephyr", kind: "rtos" },
+  { name: "KiCad", kind: "pcb" },
+  { name: "React", kind: "web" },
+  { name: "Next.js", kind: "web" },
+  { name: "Node", kind: "api" },
+  { name: "FastAPI", kind: "api" },
+  { name: "Python", kind: "tools" },
+];
+
+export const pillars = [
+  {
+    title: "What I do",
+    text: "Firmware for ESP32 and Teensy boards, full-stack web apps and booking software, and KiCad circuit boards when a project needs hardware.",
+  },
+  {
+    title: "Who it's for",
+    text: "Hardware teams that need firmware and bring-up help, and hospitality and small businesses that need a website or a booking system.",
+  },
+  {
+    title: "What you get",
+    text: "One person from requirements to launch, with documentation kept current so the next build starts from facts.",
+  },
+];
+
+// Short names for the big service list, keyed by services[].id
+export const serviceShort: Record<string, string> = {
+  "hospitality-web": "Web & booking",
+  fullstack: "Full-stack apps",
+  firmware: "Firmware",
+  pcb: "PCB design",
+  "dev-tools": "Dev tools",
+  seo: "Technical SEO",
+};
+
+// Visual treatment and the one big number shown on each project card.
+// Only numbers stated elsewhere in this file are used.
+export const projectExtras: Record<
+  string,
+  {
+    visual: "browser" | "terminal" | "board" | "video" | "chart" | "car";
+    theme: "light" | "dark" | "sand";
+    stat?: { value: string; label: string };
+  }
+> = {
+  "Varalabs booking platform": {
+    visual: "browser",
+    theme: "light",
+    stat: { value: "2026", label: "shipped, with live property sites" },
+  },
+  CloGem: {
+    visual: "terminal",
+    theme: "dark",
+    stat: { value: "3", label: "stages: draft, review, improve" },
+  },
+  "PlanOS-Z": {
+    visual: "terminal",
+    theme: "light",
+    stat: { value: "114", label: "host tests, with simulator CI" },
+  },
+  ClipGem: {
+    visual: "video",
+    theme: "sand",
+    stat: { value: "60s", label: "videos, edited by instruction" },
+  },
+  "Pixii Market Intel": { visual: "chart", theme: "light" },
+  "Meen Vel vehicle controller firmware": { visual: "car", theme: "dark" },
+  "Meen Vel in-car telemetry link": { visual: "terminal", theme: "sand" },
+  "Meen Vel electronics": { visual: "board", theme: "light" },
+  "Electric go-kart design": {
+    visual: "board",
+    theme: "dark",
+    stat: { value: "2025", label: "built and driven" },
+  },
+};
+
+export const processSteps = [
+  {
+    step: "Step 1",
+    title: "Requirements",
+    text: "What it must do, what it must never do, and how we will know it works, written down first.",
+  },
+  {
+    step: "Step 2",
+    title: "Design",
+    text: "Schematics, firmware structure or screens, reviewed with you before anything is built.",
+  },
+  {
+    step: "Step 3",
+    title: "Build",
+    text: "Firmware, web app or board, built in small pieces and tested on the bench or in the browser as it grows.",
+  },
+  {
+    step: "Step 4",
+    title: "Launch & support",
+    text: "A calm handover with documentation kept current, so the next build starts from facts.",
+  },
+];
+
+export const aboutStatement = {
+  lead: "I'm Surya.",
+  rest: "I like work that sits between hardware and software.",
+};
+
+export const tools = [
+  "C / C++",
+  "PlatformIO",
+  "ESP-IDF",
+  "Zephyr",
+  "KiCad",
+  "FreeCAD",
+  "Python",
+  "TypeScript",
+  "React",
+  "Next.js",
+  "Node / Express",
+  "MongoDB",
+  "FastAPI",
+  "Docker",
+  "Linux",
+];
