@@ -1,25 +1,38 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Nav from "@/components/Nav";
-import ProjectCard from "@/components/ProjectCard";
-import Section from "@/components/Section";
-import { GitHubLink, LinkedInLink } from "@/components/SocialLinks";
+import Band from "@/components/Band";
+import CustomCursor from "@/components/CustomCursor";
+import Closing from "@/components/Closing";
+import Faq from "@/components/Faq";
+import Hero from "@/components/Hero";
+import ImageTrail from "@/components/ImageTrail";
+import InView from "@/components/InView";
+import Kite from "@/components/Kite";
+import Loader from "@/components/Loader";
+import Process from "@/components/Process";
+import SectionHead from "@/components/SectionHead";
+import ServicesList from "@/components/ServicesList";
+import Skills from "@/components/Skills";
+import SiteHeader from "@/components/SiteHeader";
+import Works from "@/components/Works";
+import StarPattern from "@/components/StarPattern";
+import { ArrowIcon, Lines, Pill } from "@/components/ui";
 import {
   about,
+  aboutStatement,
   availability,
   certificateFolder,
   certifications,
   education,
   experience,
-  faq,
-  hero,
   identity,
-  moreWork,
-  projects,
+  pillars,
+  portrait,
+  serviceShort,
   services,
   servicesIntro,
   skills,
-  volunteering,
+  statement,
+  tools,
 } from "@/content/site";
 import { structuredDataScript } from "@/lib/structured-data";
 
@@ -39,9 +52,6 @@ export const metadata: Metadata = {
   },
 };
 
-const buttonBase =
-  "inline-flex items-center justify-center rounded-sm px-5 py-3 font-mono text-xs uppercase tracking-[0.14em] transition-colors";
-
 export default function Home() {
   return (
     <>
@@ -49,351 +59,447 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: structuredDataScript() }}
       />
+      <Loader />
+      <CustomCursor />
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-full focus:bg-white focus:px-4 focus:py-2"
       >
         Skip to content
       </a>
-      <Nav />
+      <SiteHeader />
+
       <main id="main">
-        {/* Hero */}
+        <Hero />
+
+        {/* ---------- Statement ---------- */}
         <section
-          id="top"
-          aria-labelledby="hero-heading"
-          className="mx-auto grid max-w-[1100px] items-center gap-10 px-5 py-14 sm:px-8 sm:py-20 md:grid-cols-[minmax(0,320px)_1fr] md:gap-14"
+          aria-labelledby="stmt-heading"
+          className="relative overflow-hidden pb-24 pt-24 md:pt-32"
         >
-          <div className="relative mx-auto w-full max-w-[320px] md:mx-0">
-            <div className="relative aspect-[3/4] overflow-hidden border border-line bg-white p-2">
-              <Image
-                src={identity.photo}
-                alt={identity.photoAlt}
-                width={750}
-                height={1000}
-                priority
-                sizes="(min-width: 768px) 320px, 80vw"
-                className="h-full w-full object-cover"
+          <StarPattern
+            id="intro"
+            className="pointer-events-none absolute -right-24 top-[52px] w-[min(813px,80vw)]"
+          />
+          <ImageTrail />
+          <div className="wrap relative">
+            <InView as="h2" id="stmt-heading" className="t-stmt">
+              <Lines
+                lines={[
+                  ...statement.lines,
+                  <span key="d" className="text-dim">
+                    {statement.dim}
+                  </span>,
+                ]}
               />
-            </div>
-            {/* fiducial corner marks */}
-            {[
-              "-left-2 -top-2 border-l-2 border-t-2",
-              "-right-2 -top-2 border-r-2 border-t-2",
-              "-bottom-2 -left-2 border-b-2 border-l-2",
-              "-bottom-2 -right-2 border-b-2 border-r-2",
-            ].map((c) => (
-              <span
-                key={c}
-                aria-hidden="true"
-                className={`absolute size-5 border-copper ${c}`}
-              />
-            ))}
+            </InView>
+
+            <InView className="mt-12 flex flex-wrap gap-2.5">
+              {skills
+                .flatMap((g) => g.items)
+                .map((name, i) => (
+                  <span
+                    key={name}
+                    className="rv inline-flex h-[40px] items-center rounded-full border border-ink/25 bg-white px-4 text-[14px] font-[560]"
+                    style={{ transitionDelay: `${i * 0.025}s` }}
+                  >
+                    {name}
+                  </span>
+                ))}
+            </InView>
+
+            <InView className="mt-16 grid border-t border-ink/80 md:grid-cols-3">
+              {pillars.map((p, i) => (
+                <div
+                  key={p.title}
+                  className={`rv py-6 md:pr-8 ${i > 0 ? "md:border-l md:border-line md:pl-8" : ""}`}
+                  style={{ transitionDelay: `${i * 0.08}s` }}
+                >
+                  <h3 className="text-[17px] font-semibold tracking-[-0.02em]">
+                    {p.title}
+                  </h3>
+                  <p className="mt-3 max-w-[360px] text-[15px] leading-relaxed text-ink-2">
+                    {p.text}{" "}
+                    {i === 2 && (
+                      <a href="#about" className="u-link font-medium text-ink">
+                        About me
+                      </a>
+                    )}
+                  </p>
+                </div>
+              ))}
+            </InView>
           </div>
-          <div>
-            <p className="mb-4 inline-flex items-center gap-2 rounded-sm border border-copper/50 bg-white px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-copper">
-              <span
-                aria-hidden="true"
-                className="size-2 rounded-full bg-copper"
+        </section>
+
+        <Works />
+
+        <Band />
+
+        {/* ---------- Services ---------- */}
+        <section
+          id="services"
+          aria-labelledby="services-heading"
+          className="wrap pb-28"
+        >
+          <SectionHead
+            id="services-heading"
+            title="What I do"
+            right={
+              <>
+                <p className="text-[15px] leading-snug text-ink-2">
+                  {servicesIntro}
+                </p>
+                <a
+                  href={`mailto:${identity.email}?subject=${encodeURIComponent("Project enquiry")}`}
+                  className="u-link mt-2 inline-block text-[14.5px] font-medium"
+                >
+                  Start a conversation
+                </a>
+              </>
+            }
+          />
+          <ServicesList />
+          <Skills />
+        </section>
+
+        <Process />
+
+        {/* ---------- About ---------- */}
+        <section
+          id="about"
+          aria-labelledby="about-heading"
+          className="relative overflow-hidden pb-28 pt-24"
+        >
+          <Kite className="right-[6%] top-0" />
+          <div className="wrap grid items-center gap-10 md:grid-cols-[minmax(0,540px)_1fr] md:gap-[clamp(32px,5vw,80px)]">
+            <InView className="rv overflow-hidden rounded-[20px] bg-[linear-gradient(160deg,#f6ece3,#e9d3bf)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={portrait.src}
+                alt=""
+                width={portrait.width}
+                height={portrait.height}
+                loading="lazy"
+                className="mx-auto block w-[92%] pt-8"
               />
-              {availability}
-            </p>
-            <h1
-              id="hero-heading"
-              className="font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl"
-            >
-              {identity.name}
-              <span className="mt-2 block font-mono text-xs font-normal uppercase tracking-[0.18em] text-muted">
-                <span aria-hidden="true" className="text-copper">
-                  U1 /{" "}
-                </span>
-                {identity.role}
-              </span>
-            </h1>
-            <p className="mt-5 font-display text-2xl leading-snug text-blueprint sm:text-[1.7rem]">
-              {hero.headline}
-            </p>
-            <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
-              {hero.sub}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href={`mailto:${identity.email}`}
-                className={`${buttonBase} bg-blueprint text-white hover:bg-blueprint-dark`}
-              >
-                Email me
-              </a>
-              <a
-                href={identity.resumeHref}
-                download
-                className={`${buttonBase} border border-ink text-ink hover:border-blueprint hover:text-blueprint`}
-              >
-                Download resume
-              </a>
-            </div>
-            <div className="mt-3 flex flex-wrap gap-3">
-              <LinkedInLink />
-              <GitHubLink />
+            </InView>
+            <div>
+              <InView as="h2" id="about-heading" className="t-h2">
+                <Lines
+                  lines={[
+                    aboutStatement.lead,
+                    ...aboutStatement.lines.map((l) => (
+                      <span key={l} className="text-dim">
+                        {l}
+                      </span>
+                    )),
+                  ]}
+                />
+              </InView>
+              <InView className="mt-8 max-w-[520px]">
+                <p className="rv text-[15.5px] leading-relaxed text-ink-2">
+                  {about}
+                </p>
+                <p className="rv mt-4 font-mono text-[12px] text-dim">
+                  Languages: {identity.languages}
+                </p>
+              </InView>
             </div>
           </div>
         </section>
 
-        <Section id="about" designator="J1" title="About">
-          <p className="max-w-3xl text-lg leading-relaxed">{about}</p>
-          <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-muted">
-            Languages: {identity.languages}
-          </p>
-        </Section>
-
-        <Section id="services" designator="J2" title="What I can do">
-          <p className="mb-8 max-w-3xl text-lg leading-relaxed">
-            {servicesIntro}
-          </p>
-          <ul className="grid gap-4 md:grid-cols-2">
-            {services.map((s) => (
-              <li
-                key={s.id}
-                className="flex flex-col rounded-md border border-line bg-white p-5 transition-colors hover:border-blueprint sm:p-6"
-              >
-                <h3 className="font-display text-lg font-semibold leading-snug">
-                  {s.title}
-                </h3>
-                <p className="mt-2 leading-relaxed">{s.description}</p>
-                <p className="mt-auto pt-4 font-mono text-xs text-muted">
-                  {s.tags}
+        {/* ---------- Résumé ---------- */}
+        <section
+          id="resume"
+          aria-labelledby="resume-heading"
+          className="wrap pb-28"
+        >
+          <span id="experience" className="block" aria-hidden="true" />
+          <span id="education" className="block" aria-hidden="true" />
+          <SectionHead
+            id="resume-heading"
+            title="My résumé"
+            right={
+              <p className="text-[15px] leading-snug text-ink-2">
+                The short version: experience, education and tools.
+              </p>
+            }
+          />
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,543px)_1fr] lg:gap-[clamp(24px,3vw,48px)]">
+            <div>
+              <InView className="rv sticky top-[110px] flex min-h-[420px] flex-col rounded-[20px] bg-ink p-[clamp(26px,3vw,43.2px)] text-white">
+                <p className="font-mono text-[12px] text-white/60">
+                  {identity.name}
                 </p>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href={`mailto:${identity.email}?subject=${encodeURIComponent("Project enquiry")}`}
-              className={`${buttonBase} bg-blueprint text-white hover:bg-blueprint-dark`}
-            >
-              Start a conversation
-            </a>
-            <LinkedInLink showHandle={false} />
-            <GitHubLink showHandle={false} />
-          </div>
-        </Section>
-
-        <Section id="skills" designator="J3" title="Skills">
-          <dl className="grid gap-4 sm:grid-cols-2">
-            {skills.map((s) => (
-              <div
-                key={s.group}
-                className="rounded-md border border-line bg-white p-5"
-              >
-                <dt className="font-mono text-xs uppercase tracking-[0.14em] text-blueprint">
-                  {s.group}
-                </dt>
-                <dd className="mt-2 leading-relaxed">{s.items}</dd>
-              </div>
-            ))}
-          </dl>
-        </Section>
-
-        <Section id="experience" designator="J4" title="Experience">
-          <ol className="space-y-8">
-            {experience.map((e) => (
-              <li
-                key={`${e.org}-${e.dates}`}
-                className="relative border-l border-copper/60 pl-6"
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute -left-[5px] top-2 size-2.5 rounded-full bg-copper"
-                />
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                  <h3 className="font-display text-xl font-semibold">
-                    {e.title}, <span className="text-blueprint">{e.org}</span>
-                  </h3>
-                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
-                    {e.dates}
-                  </p>
+                <p className="mt-6 text-[clamp(1.7rem,2.4vw,2.2rem)] font-semibold leading-[1.05] tracking-[-0.045em]">
+                  Embedded systems engineer: boards, firmware and the vehicles
+                  they run in.
+                </p>
+                <div className="mt-auto flex flex-wrap items-center gap-5 pt-10">
+                  <Pill
+                    href={identity.resumeHref}
+                    tone="accent"
+                    download
+                    size="sm"
+                  >
+                    Download CV
+                  </Pill>
+                  <a
+                    href={identity.resumeHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="u-link text-[14px] font-medium"
+                  >
+                    View in browser
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
                 </div>
-                {e.sub && (
-                  <p className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-muted">
-                    {e.sub}
+                <p className="mt-6 font-mono text-[11.5px] text-white/50">
+                  PDF
+                </p>
+              </InView>
+            </div>
+
+            <InView className="border-t border-ink/80">
+              {experience.map((e, i) => (
+                <div
+                  key={`${e.org}-${e.dates}`}
+                  className="rv grid gap-2 border-b border-line py-6 sm:grid-cols-[120px_1fr] sm:gap-6"
+                >
+                  <p className="font-mono text-[12px] text-dim">
+                    {i === 0 ? "Now" : i === 1 ? "Also now" : "Before"}
                   </p>
-                )}
-                <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed marker:text-copper">
-                  {e.points.map((p) => (
-                    <li key={p}>{p}</li>
+                  <div>
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-6">
+                      <h3 className="text-[19px] font-semibold tracking-[-0.03em]">
+                        {e.title}, {e.org}
+                      </h3>
+                      <p className="font-mono text-[12px] text-dim">
+                        {e.dates}
+                      </p>
+                    </div>
+                    {e.sub && (
+                      <p className="mt-0.5 text-[13px] text-muted">{e.sub}</p>
+                    )}
+                    <ul className="mt-2 space-y-1 text-[14px] leading-snug text-ink-2">
+                      {e.points.map((pt) => (
+                        <li key={pt}>{pt}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ))}
+              {education.map((e) => (
+                <div
+                  key={e.title}
+                  className="rv grid gap-2 border-b border-line py-6 sm:grid-cols-[120px_1fr] sm:gap-6"
+                >
+                  <p className="font-mono text-[12px] text-dim">Education</p>
+                  <div>
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-6">
+                      <h3 className="text-[19px] font-semibold tracking-[-0.03em]">
+                        {e.title}
+                      </h3>
+                      <p className="font-mono text-[12px] text-dim">
+                        {e.dates}
+                      </p>
+                    </div>
+                    <p className="mt-1 text-[14px] text-ink-2">{e.org}</p>
+                    {e.note && (
+                      <p className="mt-1 text-[13px] text-muted">{e.note}</p>
+                    )}
+                  </div>
+                </div>
+              ))}
+              <div className="rv grid gap-2 border-b border-line py-6 sm:grid-cols-[120px_1fr] sm:gap-6">
+                <p className="font-mono text-[12px] text-dim">Certificates</p>
+                <div>
+                  <ul className="space-y-2">
+                    {certifications.map((c) => (
+                      <li
+                        key={c.name}
+                        className="flex flex-wrap justify-between gap-x-6 text-[14px]"
+                      >
+                        <span className="font-medium">{c.name}</span>
+                        <span className="font-mono text-[12px] text-dim">
+                          {c.by} · {c.year}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    href={certificateFolder}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="u-link mt-3 inline-block text-[13.5px] font-medium"
+                  >
+                    Certificate folder
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </div>
+              </div>
+              <div className="rv grid gap-2 py-6 sm:grid-cols-[120px_1fr] sm:gap-6">
+                <p className="font-mono text-[12px] text-dim">Tools</p>
+                <ul className="flex flex-wrap gap-1.5">
+                  {tools.map((t) => (
+                    <li
+                      key={t}
+                      className="rounded-full border border-line bg-white px-3 py-1.5 text-[12.5px] font-medium"
+                    >
+                      {t}
+                    </li>
                   ))}
                 </ul>
-              </li>
-            ))}
-          </ol>
-        </Section>
-
-        <Section id="projects" designator="U2" title="Projects">
-          <div className="grid gap-5 md:grid-cols-2">
-            {projects.map((p) => (
-              <ProjectCard key={p.title} project={p} />
-            ))}
-          </div>
-          <p className="mt-8 font-mono text-xs uppercase tracking-[0.12em]">
-            <a
-              href={moreWork.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blueprint underline-offset-4 hover:underline"
-            >
-              {moreWork.text}
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </p>
-        </Section>
-
-        <Section
-          id="education"
-          designator="J5"
-          title="Education and certifications"
-        >
-          <div className="grid gap-10 md:grid-cols-2">
-            <div>
-              <h3 className="mb-4 font-mono text-xs uppercase tracking-[0.14em] text-blueprint">
-                Education
-              </h3>
-              <ul className="space-y-5">
-                {education.map((e) => (
-                  <li key={e.title}>
-                    <p className="font-display text-lg font-semibold">
-                      {e.title}
-                    </p>
-                    <p>{e.org}</p>
-                    <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
-                      {e.dates}
-                    </p>
-                    {e.note && (
-                      <p className="mt-1 text-sm text-muted">{e.note}</p>
-                    )}
-                  </li>
-                ))}
-              </ul>
-              <h3 className="mb-4 mt-10 font-mono text-xs uppercase tracking-[0.14em] text-blueprint">
-                Volunteering
-              </h3>
-              <p className="font-display text-lg font-semibold">
-                {volunteering.title}
-              </p>
-              <p>{volunteering.org}</p>
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
-                {volunteering.dates}
-              </p>
-              <p className="mt-1 text-sm text-muted">{volunteering.note}</p>
-            </div>
-            <div>
-              <h3 className="mb-4 font-mono text-xs uppercase tracking-[0.14em] text-blueprint">
-                Certifications
-              </h3>
-              <ul className="space-y-4">
-                {certifications.map((c) => (
-                  <li key={c.name}>
-                    <p className="font-medium">{c.name}</p>
-                    <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
-                      {c.by} | {c.year}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-              <a
-                href={certificateFolder}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 inline-block font-mono text-xs uppercase tracking-[0.12em] text-blueprint underline-offset-4 hover:underline"
-              >
-                Certificate folder
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </div>
-          </div>
-        </Section>
-
-        <Section id="faq" designator="J6" title="Hiring and freelance FAQ">
-          <div className="max-w-3xl space-y-6">
-            {faq.map((f) => (
-              <div key={f.q}>
-                <h3 className="font-display text-lg font-semibold">{f.q}</h3>
-                <p className="mt-1 leading-relaxed text-muted">{f.a}</p>
               </div>
-            ))}
+            </InView>
           </div>
-        </Section>
+        </section>
 
-        <Section id="contact" designator="J7" title="Contact">
+        <Band />
+
+        {/* ---------- FAQ ---------- */}
+        <section
+          id="faq"
+          aria-labelledby="faq-heading"
+          className="wrap grid gap-10 pb-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,721px)]"
+        >
           <div>
-            <p className="max-w-xl text-lg leading-relaxed">
-              Hiring, or have a freelance project in mind? Email is the best way
-              to reach me. You can also find me on LinkedIn and GitHub.
-            </p>
-            <ul className="mt-6 grid gap-4 md:grid-cols-3">
-              <li className="rounded-md border border-line bg-white p-5">
-                <p className="font-mono text-xs uppercase tracking-[0.14em] text-blueprint">
-                  Email
-                </p>
-                <a
-                  href={`mailto:${identity.email}`}
-                  className="mt-2 block break-all underline-offset-4 hover:text-blueprint hover:underline"
-                >
-                  {identity.email}
-                </a>
-              </li>
-              <li className="rounded-md border border-line bg-white p-5">
-                <p className="font-mono text-xs uppercase tracking-[0.14em] text-blueprint">
-                  LinkedIn
-                </p>
-                <a
-                  href={identity.linkedin}
-                  target="_blank"
-                  rel="me noopener noreferrer"
-                  className="mt-2 block break-all underline-offset-4 hover:text-blueprint hover:underline"
-                >
-                  {identity.linkedin.replace("https://www.", "")}
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </li>
-              <li className="rounded-md border border-line bg-white p-5">
-                <p className="font-mono text-xs uppercase tracking-[0.14em] text-blueprint">
-                  GitHub
-                </p>
-                <a
-                  href={identity.github}
-                  target="_blank"
-                  rel="me noopener noreferrer"
-                  className="mt-2 block break-all underline-offset-4 hover:text-blueprint hover:underline"
-                >
-                  {identity.github.replace("https://", "")}
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </li>
-            </ul>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="lg:sticky lg:top-[110px]">
+              <InView as="h2" id="faq-heading" className="t-h2">
+                <Lines lines={["Questions,", "answered"]} />
+              </InView>
+              <InView className="mt-8">
+                <div className="rv flex max-w-[400px] gap-4 rounded-[16px] bg-white p-4">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/surya-avatar.jpg"
+                    alt=""
+                    width={64}
+                    height={72}
+                    loading="lazy"
+                    className="h-[72px] w-16 shrink-0 rounded-lg object-cover"
+                  />
+                  <div className="text-[13.5px] leading-snug">
+                    <p>
+                      Not sure yet? Send a few lines about the project and I
+                      will reply with an honest take on how I can help.
+                    </p>
+                    <a
+                      href={`mailto:${identity.email}`}
+                      className="u-link mt-2 inline-block font-semibold"
+                    >
+                      Write to me
+                    </a>
+                  </div>
+                </div>
+              </InView>
+            </div>
+          </div>
+          <Faq />
+        </section>
+
+        <Closing />
+      </main>
+
+      {/* ---------- Footer ---------- */}
+      <footer className="mt-20 rounded-t-[20px] bg-ink pb-[18px] pt-[72px] text-white">
+        <div className="wrap">
+          <div className="grid gap-12 lg:grid-cols-[1.6fr_1fr]">
+            <div>
+              <p className="font-mono text-[12px] text-white/50">Say hello</p>
               <a
                 href={`mailto:${identity.email}`}
-                className={`${buttonBase} bg-blueprint text-white hover:bg-blueprint-dark`}
+                className="group mt-3 inline-flex max-w-full items-center gap-4 text-[clamp(1.15rem,3vw,2.9rem)] font-[560] leading-none tracking-[-0.05em]"
               >
-                Email me
+                <span className="min-w-0 break-words">{identity.email}</span>
+                <span className="arrow size-12 bg-accent text-white">
+                  <ArrowIcon size={18} />
+                </span>
               </a>
-              <a
-                href={identity.resumeHref}
-                download
-                className={`${buttonBase} border border-ink text-ink hover:border-blueprint hover:text-blueprint`}
-              >
-                Download resume
-              </a>
+              <p className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-2 text-[13px] text-white/70">
+                <span className="flex items-center gap-2">
+                  <span className="live" aria-hidden="true" />
+                  {availability}
+                </span>
+                <span>Working remotely with clients</span>
+              </p>
+            </div>
+            <div className="grid grid-cols-3 gap-6 text-[14px]">
+              <div>
+                <p className="font-mono text-[11.5px] text-white/45">Site</p>
+                <ul className="mt-3 space-y-1.5">
+                  {[
+                    ["#works", "Work"],
+                    ["#about", "About"],
+                    ["#resume", "Résumé"],
+                    ["#contact", "Contact"],
+                  ].map(([h, l]) => (
+                    <li key={h}>
+                      <a href={h} className="hover:text-accent">
+                        {l}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p className="font-mono text-[11.5px] text-white/45">
+                  Services
+                </p>
+                <ul className="mt-3 space-y-1.5">
+                  {services.map((s) => (
+                    <li key={s.id}>
+                      <a href="#services" className="hover:text-accent">
+                        {serviceShort[s.id]}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p className="font-mono text-[11.5px] text-white/45">Follow</p>
+                <ul className="mt-3 space-y-1.5">
+                  <li>
+                    <a
+                      href={identity.linkedin}
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                      className="hover:text-accent"
+                    >
+                      LinkedIn
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={identity.github}
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                      className="hover:text-accent"
+                    >
+                      GitHub
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
-        </Section>
-      </main>
-      <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-4 px-5 py-6 sm:px-8">
-          <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
-            {identity.name} | {availability}
+          <div className="mt-14 border-t border-white/10" />
+          <p
+            aria-hidden="true"
+            className="select-none overflow-hidden whitespace-nowrap pb-[0.06em] text-center text-[27.5vw] font-semibold leading-[0.95] tracking-[-0.075em] xl:text-[25rem]"
+          >
+            Surya
           </p>
-          <div className="flex flex-wrap gap-3">
-            <LinkedInLink showHandle={false} />
-            <GitHubLink showHandle={false} />
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 text-[12.5px] text-white/60">
+            <p>
+              © {new Date().getFullYear()} {identity.name}. {identity.role}.
+            </p>
+            <a href="#top" className="hover:text-white">
+              Back to top ↑
+            </a>
           </div>
         </div>
       </footer>

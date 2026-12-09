@@ -1,17 +1,29 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import {
+  Big_Shoulders,
+  Inter,
+  Martian_Mono,
+  Mona_Sans,
+  Spline_Sans_Mono,
+} from "next/font/google";
 import { identity, seo } from "@/content/site";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const spaceGrotesk = Space_Grotesk({
+const mona = Mona_Sans({ subsets: ["latin"], variable: "--font-mona" });
+const bigShoulders = Big_Shoulders({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  weight: ["800"],
+  variable: "--font-big",
 });
-const jetbrainsMono = JetBrains_Mono({
+const martian = Martian_Mono({
   subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-martian",
+});
+const spline = Spline_Sans_Mono({
+  subsets: ["latin"],
+  variable: "--font-spline",
 });
 
 const ogImage = {
@@ -45,7 +57,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f7f8f5",
+  themeColor: "#f4f2ee",
 };
 
 export default function RootLayout({
@@ -53,17 +65,28 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
+      suppressHydrationWarning
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      className={`${inter.variable} ${mona.variable} ${bigShoulders.variable} ${martian.variable} ${spline.variable}`}
     >
       <head>
+        <script
+          // Before first paint: show the launch screen on the first visit of
+          // the session (not for reduced motion). Loader.tsx takes over.
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(!sessionStorage.getItem('launched')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('ld')}catch(e){}",
+          }}
+        />
         <noscript>
-          <style>{".reveal{opacity:1!important;transform:none!important}"}</style>
+          <style>
+            {
+              ".reveal,.hero-name>span,.hero .fade-up,.hero .h-logo,.hero .h-tag,.hero .h-nav,.hero .p-intro,.hero .p-traits,.hero .p-cv,.hero .p-foot,.hero-portrait,.hero-panel{opacity:1!important;transform:none!important}"
+            }
+          </style>
         </noscript>
       </head>
-      <body className="antialiased">
-        {children}
-      </body>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }

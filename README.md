@@ -15,7 +15,7 @@ npm run lint
 
 All public copy lives in `src/content/site.ts`. The reviewed wording is in `docs/CONTENT.md` and the design notes are in `docs/STYLE.md`.
 
-Rules for this site: no phone number, no location, and Meen Motors work is described by purpose only (why it exists, what it does, what it solves).
+Rules for this site: no phone number and no location on the pages. Meen Motors work is described in the same detail as the resume (decision 2026-12-09).
 
 ## Resume PDF
 
