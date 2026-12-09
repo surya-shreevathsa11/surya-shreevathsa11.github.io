@@ -30,7 +30,7 @@ export default function Hero() {
               height={34}
               className="size-[34px] rounded-full"
             />
-            Surya
+            {identity.alternateName}
           </a>
 
           {/* giant name */}

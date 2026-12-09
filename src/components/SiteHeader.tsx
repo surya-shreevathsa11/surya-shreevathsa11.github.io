@@ -61,7 +61,7 @@ export default function SiteHeader() {
             className="text-[19px] font-bold tracking-[-0.02em]"
             onClick={() => setMenu(false)}
           >
-            Surya
+            {identity.alternateName}
           </a>
 
           <div className="hidden items-center gap-3 md:flex">

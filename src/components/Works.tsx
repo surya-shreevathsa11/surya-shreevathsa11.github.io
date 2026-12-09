@@ -1,8 +1,11 @@
 import {
+  enclosureGroup,
+  enclosures,
   moreWork,
   projectExtras,
   projectGroups,
   projects,
+  type Enclosure,
   type Project,
 } from "@/content/site";
 import ImageVisual from "./ImageVisual";
@@ -13,24 +16,30 @@ import { Pill } from "./ui";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-function GroupHead({ group }: { group: "primary" | "secondary" }) {
-  const g = projectGroups[group];
-  const primary = group === "primary";
+function GroupHead({
+  title,
+  intro,
+  strong = false,
+}: {
+  title: string;
+  intro: string;
+  strong?: boolean;
+}) {
   return (
     <InView className="mb-8 mt-4 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-t border-ink/80 pt-6">
       <div className="rv">
         <h3
           className={`font-[620] tracking-[-0.05em] ${
-            primary
+            strong
               ? "text-[clamp(2rem,3.4vw,3rem)]"
               : "text-[clamp(1.6rem,2.6vw,2.3rem)] text-ink-2"
           }`}
         >
-          {g.title}
+          {title}
         </h3>
       </div>
       <p className="rv max-w-[360px] text-[14.5px] leading-snug text-muted">
-        {g.intro}
+        {intro}
       </p>
     </InView>
   );
@@ -193,6 +202,56 @@ function SecondaryRow({
   );
 }
 
+/** One enclosure design: render on top, facts below. The first is featured. */
+function EnclosureCard({
+  item,
+  featured,
+}: {
+  item: Enclosure;
+  featured: boolean;
+}) {
+  return (
+    <InView className={featured ? "lg:col-span-2" : ""}>
+      <article
+        className={`rv group flex h-full flex-col overflow-hidden rounded-[20px] border border-line bg-white ${
+          featured ? "lg:grid lg:grid-cols-[minmax(0,1.15fr)_1fr]" : ""
+        }`}
+      >
+        <div
+          className={`relative ${featured ? "aspect-[13/9] lg:aspect-auto lg:min-h-[420px]" : "aspect-[13/9]"}`}
+        >
+          <ImageVisual image={item.image} />
+        </div>
+        <div className="flex flex-col p-6 md:p-7">
+          <p className="font-mono text-[11.5px] text-dim">{item.size}</p>
+          <h4
+            className={`mt-3 font-[620] leading-[0.98] tracking-[-0.05em] ${
+              featured
+                ? "text-[clamp(1.8rem,2.6vw,2.5rem)]"
+                : "text-[clamp(1.4rem,1.8vw,1.7rem)]"
+            }`}
+          >
+            {item.title}
+          </h4>
+          <p className="mt-3 text-[14px] leading-[1.5] text-ink-2">
+            {item.what}
+          </p>
+          <ul className="mt-auto flex flex-wrap gap-1.5 pt-5">
+            {item.tags.split(", ").map((t) => (
+              <li
+                key={t}
+                className="rounded-full border border-line px-3 py-1 text-[12px] text-muted"
+              >
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </article>
+    </InView>
+  );
+}
+
 export default function Works() {
   const primary = projects.filter((p) => p.group === "primary");
   const secondary = projects.filter((p) => p.group === "secondary");
@@ -206,7 +265,8 @@ export default function Works() {
         right={
           <>
             <p className="text-[15px] leading-snug text-ink-2">
-              Vehicle electronics, firmware and boards, plus web and app work.
+              Vehicle electronics, firmware, boards and enclosures, plus web and
+              app work.
             </p>
             <a
               href={moreWork.href}
@@ -221,7 +281,7 @@ export default function Works() {
         }
       />
 
-      <GroupHead group="primary" />
+      <GroupHead {...projectGroups.primary} strong />
       <WorkStack>
         {primary.map((p, i) => (
           <PrimaryCard
@@ -234,7 +294,7 @@ export default function Works() {
       </WorkStack>
 
       <div className="mt-24 md:mt-32">
-        <GroupHead group="secondary" />
+        <GroupHead {...projectGroups.secondary} />
         <div className="grid gap-4">
           {secondary.map((p, i) => (
             <SecondaryRow
@@ -243,6 +303,15 @@ export default function Works() {
               index={i + 1}
               total={secondary.length}
             />
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-24 md:mt-32">
+        <GroupHead {...enclosureGroup} />
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {enclosures.map((e, i) => (
+            <EnclosureCard key={e.title} item={e} featured={i === 0} />
           ))}
         </div>
       </div>

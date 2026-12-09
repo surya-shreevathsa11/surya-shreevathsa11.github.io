@@ -355,10 +355,10 @@ export const services: Service[] = [
   {
     id: "pcb",
     group: "primary",
-    title: "Custom PCB design and hardware prototyping",
+    title: "Custom PCB design, enclosures and hardware prototyping",
     description:
-      "Schematic and board layout in KiCad for prototypes and small runs, with fabrication, hand assembly, 3D-printed enclosures and bench bring-up.",
-    tags: "KiCad, hand soldering, FreeCAD enclosures, bench debugging",
+      "Schematic and board layout in KiCad for prototypes and small runs, with fabrication, hand assembly, parametric FreeCAD enclosures printed in PETG, and bench bring-up.",
+    tags: "KiCad, FreeCAD enclosures, hand soldering, bench debugging",
   },
   {
     id: "hospitality-web",
@@ -481,7 +481,7 @@ export const pillars = [
 // Short names for the big service list, keyed by services[].id
 export const serviceShort: Record<string, string> = {
   firmware: "Firmware",
-  pcb: "PCB design",
+  pcb: "PCB & enclosures",
   "hospitality-web": "Web & booking",
   fullstack: "Full-stack apps",
   "dev-tools": "Dev tools",
@@ -530,14 +530,53 @@ const CARDS = {
     bg: DARK,
     credit: "Detail of the HV and LV schematic",
   },
-  pcbTimer: {
-    src: "/work/pcb-timer.webp",
-    alt: "KiCad 3D render of a small green board with fiducials, mounting holes and an 8-pin chip",
+  enclEcu: {
+    src: "/work/enclosure-meen-ecu.webp",
+    alt: "Render of the Meen Vel ECU enclosure: a wide, low two-part case with an orange lid that has two raised terminal windows",
+    width: 1300,
+    height: 900,
+    fit: "contain",
+    bg: DARK,
+  },
+  enclBuck: {
+    src: "/work/enclosure-buck-psu.webp",
+    alt: "Render of the buck PSU enclosure: a compact case with an orange lid and rounded corners, with a wire gallery in the side wall",
+    width: 1300,
+    height: 900,
+    fit: "contain",
+    bg: DARK,
+  },
+  enclSense: {
+    src: "/work/enclosure-cc-ocv.webp",
+    alt: "Render of the current and voltage sense board enclosure: a small square case with an orange flat lid and a wire port in one wall",
+    width: 1300,
+    height: 900,
+    fit: "contain",
+    bg: DARK,
+  },
+  encl300: {
+    src: "/work/enclosure-300w-buck.webp",
+    alt: "Render of the 300 W buck module enclosure: an orange lid with slit vents over a base with vent slots in the long wall",
+    width: 1300,
+    height: 900,
+    fit: "contain",
+    bg: DARK,
+  },
+  enclRiden: {
+    src: "/work/enclosure-riden-buck.webp",
+    alt: "Render of the RIDEN XL7015 enclosure: an orange lid with a honeycomb vent pattern on a snap-fit base",
+    width: 1300,
+    height: 900,
+    fit: "contain",
+    bg: DARK,
+  },
+  companion: {
+    src: "/work/companion-system.webp",
+    alt: "System diagram: an owner phone and the meen-hud app feed the ESP32-S3 companion firmware over BLE and Wi-Fi; it drives the speedometer servo and cluster telltales and talks to the Teensy 4.1 ECU over a UART link; the ECU connects over USB serial to the in-car ecu-agent, which syncs with the meen-backend API and a TimescaleDB that the meen-webserver API reads",
     width: 1560,
     height: 1080,
     fit: "contain",
     bg: DARK,
-    credit: "KiCad render of my own board",
   },
   goKart: {
     src: "/work/go-kart.webp",
@@ -607,7 +646,7 @@ export const projectExtras: Record<
   },
   "Meen Vel companion firmware and in-car agent": {
     theme: "sand",
-    image: CARDS.pcbTimer,
+    image: CARDS.companion,
     stat: { value: "1", label: "agent as the only link to the ECU" },
   },
   "Meen Vel dual-battery powertrain": {
@@ -653,6 +692,59 @@ export const projectExtras: Record<
     image: CARDS.pixii,
   },
 };
+
+// Parametric FreeCAD enclosures, printed in PETG. Facts come from each design's
+// README; sizes are the outer bounding box of the exported parts.
+export type Enclosure = {
+  title: string;
+  what: string;
+  size: string;
+  tags: string;
+  image: CardImage;
+};
+
+export const enclosureGroup = {
+  title: "Enclosures",
+  intro: "Designed in FreeCAD around the real boards, printed in PETG.",
+};
+
+export const enclosures: Enclosure[] = [
+  {
+    title: "Meen Vel ECU enclosure",
+    what: "A two-part case for the Teensy 4.1 ECU board. It bolts to a panel and keeps every screw terminal reachable with the lid on. I modelled it with the full KiCad board assembly and two 12 V 3010 fans, one for Teensy intake and one for MOSFET exhaust, to check clearances before printing.",
+    size: "203 × 147 × 68 mm",
+    tags: "FreeCAD, PETG, KiCad assembly",
+    image: CARDS.enclEcu,
+  },
+  {
+    title: "Buck PSU enclosure",
+    what: "For the 48 V to 15 V and 5 V sensing-board PSU. The board sits on four printed M3 bosses, the pack and 5 V wires leave through wall galleries with the lid on, and the two rail LEDs show through the lid.",
+    size: "86 × 88 × 39 mm",
+    tags: "FreeCAD, PETG",
+    image: CARDS.enclBuck,
+  },
+  {
+    title: "Current and voltage sense board enclosure",
+    what: "For the battery sense board that feeds the Teensy. The board sits on printed bosses, one wall port opens at the screw terminal, and flush M4 tabs mount it to a panel under a flat M3 lid.",
+    size: "63 × 59 × 29 mm",
+    tags: "FreeCAD, PETG",
+    image: CARDS.enclSense,
+  },
+  {
+    title: "300 W 20 A buck module enclosure",
+    what: "For a step-down module with twin finned heatsinks, modelled from the vendor STEP. Printed standoffs hold it, rounded wire ports sit in front of each screw terminal, and slit arrays in the lid and long walls pass air over the heatsinks.",
+    size: "71 × 67 × 41 mm",
+    tags: "FreeCAD, PETG",
+    image: CARDS.encl300,
+  },
+  {
+    title: "RIDEN XL7015 module enclosure",
+    what: "A snap-fit case for a module with no mounting holes: the board rests on two printed rails and four cantilever hooks click over its top edge. A honeycomb vent lid keeps the Vout trimmer reachable through one cell.",
+    size: "68 × 51 × 27 mm",
+    tags: "FreeCAD, PETG",
+    image: CARDS.enclRiden,
+  },
+];
 
 // Preview image for each service in the services list
 export const serviceImages: Record<string, CardImage> = {
