@@ -17,7 +17,10 @@ const bigShoulders = Big_Shoulders({
   weight: ["800"],
   variable: "--font-big",
 });
-const martian = Martian_Mono({ subsets: ["latin"], variable: "--font-martian" });
+const martian = Martian_Mono({
+  subsets: ["latin"],
+  variable: "--font-martian",
+});
 const spline = Spline_Sans_Mono({
   subsets: ["latin"],
   variable: "--font-spline",
@@ -62,14 +65,23 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
+      suppressHydrationWarning
       lang="en"
       className={`${inter.variable} ${mona.variable} ${bigShoulders.variable} ${martian.variable} ${spline.variable}`}
     >
       <head>
+        <script
+          // Before first paint: show the launch screen on the first visit of
+          // the session (not for reduced motion). Loader.tsx takes over.
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(!sessionStorage.getItem('launched')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('ld')}catch(e){}",
+          }}
+        />
         <noscript>
           <style>
             {
-              ".reveal{opacity:1!important;transform:none!important}.loader{display:none!important}.hero-in *{opacity:1!important;transform:none!important}"
+              ".reveal,.hero-name>span,.hero .fade-up,.hero .h-logo,.hero .h-tag,.hero .h-nav,.hero .p-intro,.hero .p-traits,.hero .p-cv,.hero .p-foot,.hero-portrait,.hero-panel{opacity:1!important;transform:none!important}"
             }
           </style>
         </noscript>

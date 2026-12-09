@@ -20,7 +20,7 @@ export default function Hero() {
           {/* logo */}
           <a
             href="#top"
-            className="fade absolute left-5 top-5 z-10 flex items-center gap-2.5 text-[19px] font-bold tracking-[-0.02em] sm:left-[35px] sm:top-[37px]"
+            className="h-logo absolute left-5 top-5 z-10 flex items-center gap-2.5 text-[19px] font-bold tracking-[-0.02em] sm:left-[35px] sm:top-[37px]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -35,7 +35,7 @@ export default function Hero() {
 
           {/* giant name */}
           <div className="pointer-events-none relative z-0 mt-[92px] px-5 sm:mt-[110px] sm:px-[35px]">
-            <span className="fade block font-martian text-[10px] tracking-[0.04em] text-[#fffaf5]/80">
+            <span className="h-tag block font-martian text-[10px] tracking-[0.04em] text-[#fffaf5]/80">
               &lt;h1&gt;
             </span>
             <h1 id="hero-heading" className="hero-name -ml-[0.02em] mt-1">
@@ -43,7 +43,7 @@ export default function Hero() {
                 <span
                   key={i}
                   aria-hidden="true"
-                  style={{ transitionDelay: `${i * 0.07}s` }}
+                  style={{ transitionDelay: `${i * 0.05}s` }}
                 >
                   {c}
                 </span>
@@ -52,13 +52,13 @@ export default function Hero() {
                 {identity.name}, {identity.role}
               </span>
             </h1>
-            <span className="fade mt-2 block pl-[min(60vw,880px)] font-martian text-[10px] tracking-[0.04em] text-[#fffaf5]/80 lg:pl-[min(50vw,720px)]">
+            <span className="h-tag mt-2 block pl-[min(60vw,880px)] font-martian text-[10px] tracking-[0.04em] text-[#fffaf5]/80 lg:pl-[min(50vw,720px)]">
               &lt;/h1&gt;
             </span>
           </div>
 
           {/* portrait */}
-          <div className="hero-portrait pointer-events-none absolute inset-0 top-[90px] z-[1] flex items-end justify-center lg:right-[382px] lg:top-[6%] lg:justify-start lg:pl-[min(14vw,200px)]">
+          <div className="hero-portrait pointer-events-none absolute inset-0 z-[1]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={portrait.src}
@@ -66,7 +66,7 @@ export default function Hero() {
               width={portrait.width}
               height={portrait.height}
               fetchPriority="high"
-              className="h-[min(78%,560px)] sm:h-[min(86%,680px)] lg:h-full lg:max-h-[940px] w-auto object-contain object-bottom"
+              className="hero-figure"
             />
           </div>
           <div
@@ -101,7 +101,7 @@ export default function Hero() {
         >
           <nav
             aria-label="Hero"
-            className="fade absolute right-4 top-4 hidden items-center gap-0.5 text-[14px] font-[550] lg:flex"
+            className="h-nav absolute right-4 top-4 hidden items-center gap-0.5 text-[14px] font-[550] lg:flex"
           >
             {[
               ["#works", "Work"],
@@ -119,13 +119,13 @@ export default function Hero() {
             ))}
           </nav>
           <div className="flex h-full flex-col px-[22px] pb-4 pt-7 lg:px-[28.8px] lg:pt-[117px]">
-            <p className="text-[clamp(1.6rem,2.05vw,1.85rem)] font-[560] leading-[1.08] tracking-[-0.032em]">
+            <p className="p-intro text-[clamp(1.6rem,2.05vw,1.85rem)] font-[560] leading-[1.08] tracking-[-0.032em]">
               Hi, I&apos;m <em className="not-italic text-amber">Surya</em>. I
               build{" "}
               <em className="not-italic text-amber">firmware and software</em>{" "}
               that works in the real world.
             </p>
-            <ul className="mt-6 space-y-1.5">
+            <ul className="p-traits mt-6 space-y-1.5">
               {heroPanel.traits.map((t) => (
                 <li
                   key={t}
@@ -137,7 +137,7 @@ export default function Hero() {
               ))}
             </ul>
 
-            <div className="mt-8 lg:mt-auto">
+            <div className="p-cv mt-8 lg:mt-auto">
               <p className="mb-2 font-martian text-[10.5px] uppercase tracking-[0.06em] text-brown-2">
                 Résumé
               </p>
@@ -169,7 +169,7 @@ export default function Hero() {
               </a>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-brown/10 px-1 pt-3.5">
+            <div className="p-foot mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-brown/10 px-1 pt-3.5">
               <p className="flex items-center gap-2 font-martian text-[10.5px] uppercase tracking-[0.05em] text-amber">
                 <span className="live" aria-hidden="true" />
                 {availability}

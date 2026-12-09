@@ -122,38 +122,96 @@ body {
 }
 
 /* ---------- Loader ---------- */
-/* Transform/opacity only, so every step runs on the compositor. */
-.loader {
+/* Hidden unless the inline head script set html.ld (first visit this session). */
+.ldr {
+  display: none;
+}
+html.ld {
+  overflow: hidden;
+}
+html.ld .ldr {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px clamp(16px, 2.2vw, 32px) clamp(18px, 2.4vw, 36px);
   background: #0e0e0e;
   color: #f4f2ee;
-  transform: translate3d(0, 0, 0);
-  transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
   will-change: transform;
 }
-.loader.out {
-  transform: translate3d(0, -100%, 0);
+.ldr-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 500 13px/1 var(--font-mono);
+  letter-spacing: 0.02em;
+  color: rgba(244, 242, 238, 0.62);
 }
-.loader-line {
-  transform-origin: left;
-  transform: scaleX(var(--p, 0));
-  will-change: transform;
+.ldr-w {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
-.loader-name {
-  transform: translate3d(0, 100%, 0);
-  transition: transform 1.1s var(--ease-out-soft) 0.1s;
+.ldr-w i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-accent);
 }
-.loader.run .loader-name {
-  transform: none;
+.ldr-w b {
+  min-width: 7ch;
+  font-weight: 500;
+  color: #f4f2ee;
 }
-.loader.out .loader-name {
-  transform: translate3d(0, -30%, 0);
-  opacity: 0;
-  transition:
-    transform 0.9s cubic-bezier(0.76, 0, 0.24, 1),
-    opacity 0.5s ease;
+.ldr-n {
+  color: #f4f2ee;
+}
+.ldr-bot {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.6vw, 24px);
+}
+.ldr-bar {
+  height: 1px;
+  overflow: hidden;
+  background: rgba(244, 242, 238, 0.16);
+}
+.ldr-bar i {
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+.ldr-word {
+  display: flex;
+  align-items: flex-start;
+  overflow: hidden;
+  visibility: hidden;
+  margin-left: -0.04em;
+  padding-bottom: 0.04em;
+  font-family: var(--font-sans);
+  font-weight: 100;
+  font-size: clamp(96px, 24.5vw, 440px);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+}
+.ldr-word.ok {
+  visibility: visible;
+}
+.ldr-word span {
+  display: inline-block;
+  transform: translateY(105%);
+}
+@media (max-width: 700px) {
+  html.ld .ldr {
+    padding-top: 22px;
+  }
+  .ldr-word {
+    font-size: 31vw;
+  }
 }
 
 /* ---------- Hero ---------- */
@@ -195,11 +253,9 @@ body {
   }
 }
 
-/* Entrance. One easing and one timeline:
-   0.00s letters start rising (staggered 70ms) out of a mask
-   0.10s panel glides in from the right
-   0.15s portrait rises from below the card edge
-   0.55s lede fades up, 0.9s small labels fade in */
+/* Entrance (matches the reference timings). Everything keys off .hero-in,
+   which the loader adds ~0.2s into its exit wipe (or at once on repeat visits).
+   Easing: cubic-bezier(.3,.72,.12,1) throughout. */
 .hero-name {
   font-family: var(--font-big);
   font-weight: 800;
@@ -208,47 +264,121 @@ body {
   line-height: 0.76;
   letter-spacing: -0.012em;
   text-transform: uppercase;
-  /* mask the letters below their baseline so they rise out of nothing */
-  clip-path: inset(-0.3em -0.2em 0 -0.2em);
 }
+/* letters rise 112% with a 50ms stagger (delays set inline) */
 .hero-name > span {
   display: inline-block;
-  transform: translate3d(0, 105%, 0);
-  transition: transform 1.3s var(--ease-out-soft);
+  transform: translate3d(0, 112%, 0);
+  transition: transform 1.25s var(--ease-out-soft);
   will-change: transform;
 }
 .hero-in .hero-name > span {
   transform: none;
 }
+/* lede: fade + 14px rise, no delay */
 .hero .fade-up {
   opacity: 0;
-  transform: translate3d(0, 24px, 0);
+  transform: translate3d(0, 14px, 0);
   transition:
-    opacity 0.9s ease 0.55s,
-    transform 1.2s var(--ease-out-soft) 0.55s;
+    opacity 1s var(--ease-out-soft),
+    transform 1.2s var(--ease-out-soft);
 }
-.hero-in .fade-up {
+/* small chrome fades */
+.hero .h-logo {
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-out-soft) 0.5s;
+}
+.hero .h-tag {
+  opacity: 0;
+  transition: opacity 0.8s 1.3s;
+}
+.hero .h-nav {
+  opacity: 0;
+  transition: opacity 0.7s 1s;
+}
+/* panel contents */
+.hero .p-intro {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.6s var(--ease-out-soft) 0.3s,
+    transform 0.6s var(--ease-out-soft) 0.3s;
+}
+.hero .p-traits {
+  opacity: 0;
+  transition: opacity 0.9s 1.2s;
+}
+.hero .p-cv {
+  opacity: 0;
+  transition: opacity 0.9s 1.25s;
+}
+.hero .p-foot {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.9s var(--ease-out-soft) 1.3s,
+    transform 1.1s var(--ease-out-soft) 1.3s;
+}
+.hero-in .fade-up,
+.hero-in .p-intro,
+.hero-in .p-foot {
   opacity: 1;
   transform: none;
 }
-.hero .fade {
-  opacity: 0;
-  transition: opacity 0.9s ease 0.9s;
-}
-.hero-in .fade {
+.hero-in .h-logo,
+.hero-in .h-nav,
+.hero-in .p-traits,
+.hero-in .p-cv {
   opacity: 1;
 }
+.hero-in .h-tag {
+  opacity: 0.8;
+}
+/* figure: rises from below the card edge; becomes visible at 0.3s while
+   still hidden below the edge, so it never pops */
 .hero-portrait {
   opacity: 0;
-  transform: translate3d(0, 22%, 0);
+  transform: translate3d(0, 100%, 0);
   transition:
-    opacity 0.9s ease 0.15s,
-    transform 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
-  will-change: transform, opacity;
+    transform 1.25s var(--ease-out-soft) 0.3s,
+    opacity 0s 0.3s;
+  will-change: transform;
 }
 .hero-in .hero-portrait {
   opacity: 1;
   transform: none;
+}
+/* The figure stands in front of the name but low: the top of the hair sits
+   about halfway down the letters, so the upper half of every letter stays
+   readable (the same layering as the reference). The rest of the body runs
+   off the bottom of the card.
+   --fig-h: figure height; the hair starts ~6% from the image top.
+   Letters: top at --name-top, height ~0.76 * 26.4vw (capped with the font). */
+.hero-figure {
+  --fig-h: min(560px, 150vw);
+  --name-top: 121px;
+  position: absolute;
+  left: 50%;
+  top: calc(var(--name-top) + min(9vw, 130px) - var(--fig-h) * 0.06);
+  height: var(--fig-h);
+  width: auto;
+  max-width: none;
+  transform: translateX(-51%);
+}
+@media (min-width: 640px) {
+  .hero-figure {
+    --fig-h: 720px;
+    --name-top: 126px;
+  }
+}
+@media (min-width: 1024px) {
+  .hero-figure {
+    --fig-h: min(100svh, 1000px);
+    /* raised so more of the torso shows above the card edge */
+    --name-top: 60px;
+    /* head sits under the A, overlapping its lower half */
+    left: min(61vw, 880px);
+  }
 }
 .hero-panel {
   transform: translate3d(calc(100% + 24px), 0, 0);
@@ -484,7 +614,13 @@ html.has-cursor button {
   .reveal,
   .hero-name > span,
   .hero .fade-up,
-  .hero .fade,
+  .hero .h-logo,
+  .hero .h-tag,
+  .hero .h-nav,
+  .hero .p-intro,
+  .hero .p-traits,
+  .hero .p-cv,
+  .hero .p-foot,
   .hero-portrait,
   .hero-panel {
     opacity: 1 !important;
@@ -495,8 +631,8 @@ html.has-cursor button {
 
 /* Fail-safe: if JavaScript never runs (or hydration fails), never leave the
    page stuck behind the loader or with a hidden hero. */
-.loader {
-  animation: loader-failsafe 0.9s cubic-bezier(0.76, 0, 0.24, 1) 6s forwards;
+html.ld .ldr {
+  animation: loader-failsafe 0.9s cubic-bezier(0.87, 0, 0.13, 1) 6s forwards;
 }
 @keyframes loader-failsafe {
   to {
@@ -506,7 +642,13 @@ html.has-cursor button {
 }
 html:not(.hero-in) .hero-name > span,
 html:not(.hero-in) .hero .fade-up,
-html:not(.hero-in) .hero .fade,
+html:not(.hero-in) .hero .h-logo,
+html:not(.hero-in) .hero .h-tag,
+html:not(.hero-in) .hero .h-nav,
+html:not(.hero-in) .hero .p-intro,
+html:not(.hero-in) .hero .p-traits,
+html:not(.hero-in) .hero .p-cv,
+html:not(.hero-in) .hero .p-foot,
 html:not(.hero-in) .hero-portrait,
 html:not(.hero-in) .hero-panel {
   animation: hero-failsafe 1.2s var(--ease-out-soft) 6.3s forwards;

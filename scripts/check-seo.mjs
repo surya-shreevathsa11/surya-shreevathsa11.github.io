@@ -6,7 +6,6 @@
 // Requires Node >= 22.18 (it imports src/content/site.ts using Node's built-in
 // TypeScript support). Keep site.ts free of "@/" imports and non-erasable TS.
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
-import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
