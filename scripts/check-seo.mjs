@@ -180,7 +180,9 @@ function* walk(dir) {
 const banned = [
   [/(\+\d{1,3}[ -]?\d{4,}|\b\d{5}[ -]?\d{5}\b|\btel:)/i, "phone number or tel: link"],
   [/\b(Bengaluru|Bangalore|Mysuru|Mysore|Kodagu|Karnataka)\b/i, "location"],
-  [/\b(RFID|MOSFET|VESC|IRLZ\w*|MCP23017|HM-?10|FreeRTOS|CAN bus)\b|\bTSD\b|\b48\s?V\b/i, "Meen implementation detail or unsupported claim"],
+  // Meen implementation details (RFID, MOSFET, VESC, 48 V ...) are allowed since
+  // 2026-12-09: the owner chose to publish the resume's level of detail.
+  [/\b(IRLZ\w*|HM-?10|FreeRTOS|CAN bus)\b/i, "unsupported hardware claim"],
   [/\b(top-rated|world-class|guaranteed|cutting-edge|seamless|best (developer|engineer|freelancer|in class))\b/i, "unverifiable claim"],
 ];
 const emailRe = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g;

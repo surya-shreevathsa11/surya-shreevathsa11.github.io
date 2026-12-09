@@ -78,7 +78,7 @@ export default function Hero() {
           <div className="fade-up relative z-[2] mt-auto flex max-w-[420px] flex-col gap-5 p-5 sm:p-[35px]">
             <p className="flex items-center gap-3 font-martian text-[11px] font-medium uppercase leading-none tracking-[0.08em]">
               <i aria-hidden="true" className="h-px w-[18px] bg-current" />
-              Embedded &amp; software engineer
+              Embedded systems engineer
             </p>
             <div className="flex flex-wrap items-center gap-5">
               <Pill href="#works" tone="cream">
@@ -121,9 +121,8 @@ export default function Hero() {
           <div className="flex h-full flex-col px-[22px] pb-4 pt-7 lg:px-[28.8px] lg:pt-[117px]">
             <p className="p-intro text-[clamp(1.6rem,2.05vw,1.85rem)] font-[560] leading-[1.08] tracking-[-0.032em]">
               Hi, I&apos;m <em className="not-italic text-amber">Surya</em>. I
-              build{" "}
-              <em className="not-italic text-amber">firmware and software</em>{" "}
-              that works in the real world.
+              build <em className="not-italic text-amber">embedded systems</em>,
+              from the board to the firmware.
             </p>
             <ul className="p-traits mt-6 space-y-1.5">
               {heroPanel.traits.map((t) => (
@@ -132,7 +131,15 @@ export default function Hero() {
                   className="flex items-center gap-2.5 font-martian text-[11px] uppercase leading-[1.3] tracking-[0.04em] text-brown-2"
                 >
                   <span aria-hidden="true" className="h-px w-3 bg-current" />
-                  {t}
+                  {t.includes(": ") ? (
+                    <span>
+                      <b className="font-bold text-amber">{t.split(": ")[0]}</b>
+                      {": "}
+                      {t.split(": ")[1]}
+                    </span>
+                  ) : (
+                    t
+                  )}
                 </li>
               ))}
             </ul>

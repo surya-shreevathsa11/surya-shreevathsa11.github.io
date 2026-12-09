@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
 import Band from "@/components/Band";
 import CustomCursor from "@/components/CustomCursor";
+import Closing from "@/components/Closing";
 import Faq from "@/components/Faq";
 import Hero from "@/components/Hero";
 import ImageTrail from "@/components/ImageTrail";
 import InView from "@/components/InView";
 import Kite from "@/components/Kite";
 import Loader from "@/components/Loader";
-import ProjectVisual from "@/components/ProjectVisual";
+import Process from "@/components/Process";
+import SectionHead from "@/components/SectionHead";
 import ServicesList from "@/components/ServicesList";
 import SiteHeader from "@/components/SiteHeader";
+import Works from "@/components/Works";
 import StarPattern from "@/components/StarPattern";
-import WorkStack from "@/components/WorkStack";
 import { ArrowIcon, Lines, Pill } from "@/components/ui";
 import {
   about,
@@ -22,13 +24,9 @@ import {
   education,
   experience,
   identity,
-  moreWork,
   pillars,
   platforms,
   portrait,
-  processSteps,
-  projectExtras,
-  projects,
   serviceShort,
   services,
   servicesIntro,
@@ -52,67 +50,6 @@ export const metadata: Metadata = {
     },
   },
 };
-
-const pad = (n: number) => String(n).padStart(2, "0");
-
-const TERMINALS: Record<string, string[]> = {
-  CloGem: [
-    "$ clogem fix 'failing test in parser'",
-    "draft    → patch proposed",
-    "review   → 2 issues found",
-    "improve  → patch revised",
-    "✓ tests and lint pass in Docker",
-  ],
-  "PlanOS-Z": [
-    "$ planos check job.pack",
-    "timing      within budget",
-    "resources   within limits",
-    "permissions granted",
-    "✓ accepted; trace recorded for replay",
-  ],
-  "Meen Vel in-car telemetry link": [
-    "$ telemetry --link controller",
-    "vehicle state  → in-car computer",
-    "logging        → enabled",
-    "display        → enabled",
-  ],
-};
-
-function SectionHead({
-  id,
-  title,
-  sup,
-  right,
-}: {
-  id: string;
-  title: string;
-  sup?: string;
-  right?: React.ReactNode;
-}) {
-  return (
-    <div className="mb-10 flex flex-wrap items-end justify-between gap-6 md:mb-14">
-      <InView as="h2" id={id} className="t-h2">
-        <Lines
-          lines={[
-            <>
-              {title}
-              {sup && (
-                <sup className="ml-1 align-super font-mono text-[0.26em] font-normal tracking-normal text-dim">
-                  ({sup})
-                </sup>
-              )}
-            </>,
-          ]}
-        />
-      </InView>
-      {right && (
-        <InView className="max-w-[380px] text-left md:text-right">
-          <div className="rv">{right}</div>
-        </InView>
-      )}
-    </div>
-  );
-}
 
 export default function Home() {
   return (
@@ -160,7 +97,11 @@ export default function Home() {
               {platforms.map((p, i) => (
                 <span
                   key={p.name}
-                  className="rv inline-flex h-[46px] items-center gap-2.5 rounded-full border border-line bg-white pl-3.5 pr-[18px] text-[14.5px] font-[560]"
+                  className={`rv inline-flex h-[46px] items-center gap-2.5 rounded-full border pl-3.5 pr-[18px] text-[14.5px] font-[560] ${
+                    p.embedded
+                      ? "border-ink/30 bg-white"
+                      : "border-line bg-transparent text-ink/70"
+                  }`}
                   style={{ transitionDelay: `${i * 0.04}s` }}
                 >
                   <span
@@ -201,139 +142,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ---------- Works ---------- */}
-        <section
-          id="works"
-          aria-labelledby="works-heading"
-          className="wrap pb-24"
-        >
-          <span id="projects" className="block" aria-hidden="true" />
-          <SectionHead
-            id="works-heading"
-            title="Selected work"
-            sup={String(projects.length)}
-            right={
-              <>
-                <p className="text-[15px] leading-snug text-ink-2">
-                  Software first, then the vehicle work at Meen Motors,
-                  described by what it does and why.
-                </p>
-                <a
-                  href={moreWork.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="u-link mt-2 inline-block text-[14.5px] font-medium"
-                >
-                  {moreWork.text}
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </>
-            }
-          />
-          <WorkStack>
-            {projects.map((p, i) => {
-              const x = projectExtras[p.title] ?? {
-                visual: "terminal" as const,
-                theme: "light" as const,
-              };
-              const dark = x.theme === "dark";
-              const bg = dark
-                ? "#0e0e0e"
-                : x.theme === "sand"
-                  ? "#ece9e3"
-                  : "#ffffff";
-              const meta = [p.org, p.year, p.status]
-                .filter(Boolean)
-                .join(" · ");
-              return (
-                <article key={p.title} className="wkc group">
-                  <div
-                    className={`wkc-in relative grid overflow-hidden rounded-[20px] p-[11px] md:min-h-[620px] md:grid-cols-[minmax(0,40%)_1fr] lg:min-h-[min(702px,calc(100svh-150px))] ${dark ? "text-white" : "text-ink"}`}
-                    style={{ background: bg }}
-                  >
-                    <div className="flex flex-col p-4 md:p-[26px]">
-                      <div className="flex items-center justify-between font-mono text-[11.5px] opacity-70">
-                        <span>
-                          {pad(i + 1)} / {pad(projects.length)}
-                        </span>
-                        <span>{p.status}</span>
-                      </div>
-                      <h3 className="mt-10 text-[clamp(2.4rem,4.4vw,4.4rem)] font-[620] leading-[0.88] tracking-[-0.07em] md:mt-16">
-                        {p.title}
-                      </h3>
-                      {meta && (
-                        <p className="mt-3 font-mono text-[12.5px] opacity-60">
-                          {meta}
-                        </p>
-                      )}
-                      <p
-                        className={`mt-5 max-w-[440px] text-[15.5px] leading-[1.45] ${dark ? "text-white/85" : "text-ink-2"}`}
-                      >
-                        {p.what}
-                      </p>
-                      <p
-                        className={`mt-3 max-w-[440px] text-[13.5px] leading-snug ${dark ? "text-white/55" : "text-muted"}`}
-                      >
-                        Why: {p.why}
-                        {p.solves && <> Solves: {p.solves}</>}
-                        {p.note && <> {p.note}</>}
-                      </p>
-                      {p.stack && (
-                        <ul className="mt-5 flex flex-wrap gap-1.5">
-                          {p.stack.split(", ").map((t) => (
-                            <li
-                              key={t}
-                              className={`rounded-full border px-3 py-1 text-[12px] ${dark ? "border-white/20" : "border-line"}`}
-                            >
-                              {t}
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                      <div
-                        className={`mt-8 flex flex-wrap items-end justify-between gap-4 border-t pt-5 md:mt-auto ${dark ? "border-white/15" : "border-line"}`}
-                      >
-                        {x.stat ? (
-                          <p>
-                            <span className="block text-[clamp(2.4rem,3.6vw,3.5rem)] font-semibold leading-none tracking-[-0.05em] text-accent">
-                              {x.stat.value}
-                            </span>
-                            <span className="mt-1 block font-mono text-[11.5px] opacity-60">
-                              {x.stat.label}
-                            </span>
-                          </p>
-                        ) : (
-                          <span />
-                        )}
-                        {p.link && (
-                          <Pill
-                            href={p.link.href}
-                            external
-                            size="sm"
-                            tone={dark ? "light" : "dark"}
-                          >
-                            {p.link.label}
-                          </Pill>
-                        )}
-                      </div>
-                    </div>
-                    <div className="relative min-h-[300px] overflow-hidden rounded-[14px] bg-sand">
-                      <ProjectVisual
-                        variant={x.visual}
-                        title={p.title}
-                        lines={TERMINALS[p.title]}
-                      />
-                    </div>
-                    <span
-                      aria-hidden="true"
-                      className="wkc-dim pointer-events-none absolute inset-0 bg-paper"
-                    />
-                  </div>
-                </article>
-              );
-            })}
-          </WorkStack>
-        </section>
+        <Works />
 
         <Band />
 
@@ -345,7 +154,7 @@ export default function Home() {
         >
           <SectionHead
             id="services-heading"
-            title="Six things I do well"
+            title="What I do"
             right={
               <>
                 <p className="text-[15px] leading-snug text-ink-2">
@@ -363,95 +172,7 @@ export default function Home() {
           <ServicesList />
         </section>
 
-        {/* ---------- Process ---------- */}
-        <section aria-labelledby="proc-heading" className="wrap pb-28">
-          <SectionHead
-            id="proc-heading"
-            title="First call to working build"
-            right={
-              <p className="text-[15px] leading-snug text-ink-2">
-                The same four steps for a website, a firmware module or a board.
-                Bigger builds are scoped in the first step.
-              </p>
-            }
-          />
-          <InView className="grid gap-3 md:grid-cols-12">
-            {processSteps.map((s, i) => {
-              const styles = [
-                "bg-[linear-gradient(160deg,#e98a33,#bd5105)] text-white",
-                "bg-ink text-white",
-                "bg-white text-ink",
-                "bg-[linear-gradient(160deg,#2a2927,#0e0e0e)] text-white",
-              ];
-              const wide = i === 0 || i === 3;
-              return (
-                <div
-                  key={s.title}
-                  className={`rv relative flex min-h-[380px] flex-col overflow-hidden rounded-[20px] p-[clamp(22px,2.4vw,34.56px)] md:min-h-[461px] ${styles[i]} ${wide ? "md:col-span-7" : "md:col-span-5"}`}
-                  style={{ transitionDelay: `${i * 0.08}s` }}
-                >
-                  <div className="relative z-[1] flex justify-between font-mono text-[11.5px] opacity-70">
-                    <span>{pad(i + 1)}</span>
-                    <span>{s.step}</span>
-                  </div>
-                  {i === 0 && (
-                    <StarPattern
-                      id="proc1"
-                      color="#fffaf5"
-                      className="absolute -right-10 -top-10 w-[420px] opacity-60"
-                    />
-                  )}
-                  {i === 1 && (
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-1/2 bg-[radial-gradient(60%_80%_at_70%_100%,rgba(255,77,31,0.45),transparent)]"
-                    />
-                  )}
-                  {i === 2 && (
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 200 140"
-                      className="dots-run absolute right-8 top-14 w-[45%]"
-                    >
-                      {Array.from({ length: 7 }).map((_, r) =>
-                        Array.from({ length: 9 }).map((_, c) => (
-                          <circle
-                            key={`${r}-${c}`}
-                            cx={10 + c * 22}
-                            cy={10 + r * 20}
-                            r="3"
-                            fill="#0e0e0e"
-                            style={{ animationDelay: `${(r + c) * 0.08}s` }}
-                          />
-                        )),
-                      )}
-                      <path
-                        d="M32 10 76 50 98 50 142 110 186 130"
-                        fill="none"
-                        stroke="#ff4d1f"
-                        strokeWidth="2.5"
-                      />
-                    </svg>
-                  )}
-                  {i === 3 && (
-                    <div
-                      aria-hidden="true"
-                      className="grid-floor absolute inset-x-0 bottom-0 h-[70%] opacity-60"
-                    />
-                  )}
-                  <div className="relative z-[1] mt-auto">
-                    <h3 className="text-[clamp(2.4rem,4vw,3.6rem)] font-[620] leading-[0.9] tracking-[-0.065em]">
-                      {s.title}
-                    </h3>
-                    <p className="mt-3 max-w-[380px] text-[15px] leading-snug opacity-80">
-                      {s.text}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </InView>
-        </section>
+        <Process />
 
         {/* ---------- About ---------- */}
         <section
@@ -476,16 +197,12 @@ export default function Home() {
               <InView as="h2" id="about-heading" className="t-h2">
                 <Lines
                   lines={[
-                    <>
-                      {aboutStatement.lead}{" "}
-                      <span className="text-dim">I like work</span>
-                    </>,
-                    <span key="2" className="text-dim">
-                      that sits between
-                    </span>,
-                    <span key="3" className="text-dim">
-                      hardware and software.
-                    </span>,
+                    aboutStatement.lead,
+                    ...aboutStatement.lines.map((l) => (
+                      <span key={l} className="text-dim">
+                        {l}
+                      </span>
+                    )),
                   ]}
                 />
               </InView>
@@ -526,8 +243,8 @@ export default function Home() {
                   {identity.name}
                 </p>
                 <p className="mt-6 text-[clamp(1.7rem,2.4vw,2.2rem)] font-semibold leading-[1.05] tracking-[-0.045em]">
-                  Embedded systems engineer and software developer, from
-                  firmware and boards to web apps that ship.
+                  Embedded systems engineer: boards, firmware and the vehicles
+                  they run in.
                 </p>
                 <div className="mt-auto flex flex-wrap items-center gap-5 pt-10">
                   <Pill
@@ -692,74 +409,7 @@ export default function Home() {
           <Faq />
         </section>
 
-        {/* ---------- Closing ---------- */}
-        <section
-          id="contact"
-          aria-labelledby="contact-heading"
-          className="wrap grid gap-3 pb-6 lg:grid-cols-[1.2fr_1fr]"
-        >
-          <InView className="rv relative flex min-h-[560px] flex-col overflow-hidden rounded-[20px] bg-ink p-[clamp(24px,3vw,44px)] text-white lg:min-h-[640px]">
-            <div
-              aria-hidden="true"
-              className="grid-floor pointer-events-none absolute inset-x-[-20%] bottom-[-10%] h-[70%]"
-            />
-            <h2
-              id="contact-heading"
-              className="relative text-[clamp(3rem,6.1vw,5.5rem)] font-[580] leading-[0.92] tracking-[-0.058em]"
-            >
-              Your next build starts with{" "}
-              <em className="not-italic text-accent">one short email.</em>
-            </h2>
-            <div className="relative mt-auto flex flex-wrap items-end justify-between gap-6 pt-16">
-              <Pill href={`mailto:${identity.email}`} tone="accent">
-                Write to me
-              </Pill>
-              <div className="font-mono text-[12px] leading-relaxed">
-                <p className="flex items-center gap-2">
-                  <span className="live" aria-hidden="true" />
-                  {availability}
-                </p>
-                <a
-                  href={`mailto:${identity.email}`}
-                  className="text-white/60 hover:text-white"
-                >
-                  {identity.email}
-                </a>
-                <p className="mt-2 flex gap-4 text-white/60">
-                  <a
-                    href={identity.linkedin}
-                    target="_blank"
-                    rel="me noopener noreferrer"
-                    className="hover:text-white"
-                  >
-                    LinkedIn
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                  <a
-                    href={identity.github}
-                    target="_blank"
-                    rel="me noopener noreferrer"
-                    className="hover:text-white"
-                  >
-                    GitHub<span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                </p>
-              </div>
-            </div>
-          </InView>
-          <InView className="rv hero relative flex min-h-[520px] items-end justify-center overflow-hidden rounded-[20px] lg:min-h-[640px]">
-            <div className="hero-glow" aria-hidden="true" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={portrait.src}
-              alt=""
-              width={portrait.width}
-              height={portrait.height}
-              loading="lazy"
-              className="relative h-[92%] max-h-[600px] w-auto object-contain object-bottom"
-            />
-          </InView>
-        </section>
+        <Closing />
       </main>
 
       {/* ---------- Footer ---------- */}
