@@ -40,12 +40,29 @@ export const metadata: Metadata = {
   applicationName: identity.name,
   authors: [{ name: identity.name, url: identity.linkedin }],
   creator: identity.name,
+  publisher: identity.name,
+  category: "technology",
+  keywords: [
+    "embedded systems engineer",
+    "firmware developer",
+    "ESP32",
+    "Teensy",
+    "KiCad",
+    "PCB design",
+    "FreeCAD enclosure design",
+    "freelance embedded engineer",
+  ],
+  formatDetection: { email: false, address: false, telephone: false },
+  alternates: { types: { "text/plain": "/llms.txt" } },
   openGraph: {
     title: seo.title,
     description: seo.description,
     url: "/",
     siteName: identity.name,
     type: "profile",
+    locale: "en_IN",
+    firstName: "Surya",
+    lastName: "Shreevathsa",
     images: [ogImage],
   },
   twitter: {
@@ -57,7 +74,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f2ee",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4f2ee" },
+    { media: "(prefers-color-scheme: dark)", color: "#f4f2ee" },
+  ],
+  colorScheme: "light",
 };
 
 export default function RootLayout({

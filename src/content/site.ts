@@ -53,7 +53,7 @@ export const contentUpdated = "2026-12-09";
 export const seo = {
   title: "Surya Shreevathsa | Embedded Engineer & Freelance Developer",
   description:
-    "Surya Shreevathsa K. S. is an embedded systems engineer open to freelance, contract and full-time work: firmware, PCBs, vehicle electronics, web and apps.",
+    "Surya Shreevathsa K. S. is an embedded systems engineer open to freelance, contract and full-time work: firmware, PCB design, enclosures, plus web and apps.",
   summary:
     "Embedded systems engineer, also building web apps and tools, open to freelance, contract and full-time roles.",
   knowsAbout: [
@@ -64,6 +64,10 @@ export const seo = {
     "Teensy",
     "PlatformIO",
     "KiCad PCB design",
+    "FreeCAD enclosure design",
+    "Zephyr RTOS",
+    "ESP-IDF",
+    "Embedded Linux",
     "React",
     "Next.js",
     "Node.js",
