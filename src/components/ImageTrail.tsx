@@ -1,21 +1,43 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { skills } from "@/content/site";
 
-const TILES = [
-  { t: "ESP32", bg: "#ff4d1f", fg: "#fff" },
-  { t: "KiCad", bg: "#0e0e0e", fg: "#f4f2ee" },
-  { t: "C++", bg: "#e98a33", fg: "#1d0902" },
-  { t: "React", bg: "#fffaf5", fg: "#0e0e0e" },
-  { t: "Zephyr", bg: "#1d0902", fg: "#ffb27a" },
-  { t: "UART", bg: "#f6ece3", fg: "#bd5105" },
-  { t: "Node", bg: "#2a2927", fg: "#fff" },
-  { t: "BLE", bg: "#ffd2b8", fg: "#1d0902" },
+const SIZE = 116; // circle diameter, px
+
+// Colour pairs cycled across the tiles
+const PALETTE = [
+  { bg: "#ff4d1f", fg: "#ffffff" },
+  { bg: "#0e0e0e", fg: "#f4f2ee" },
+  { bg: "#e98a33", fg: "#1d0902" },
+  { bg: "#fffaf5", fg: "#0e0e0e" },
+  { bg: "#1d0902", fg: "#ffb27a" },
+  { bg: "#f6ece3", fg: "#bd5105" },
+  { bg: "#2a2927", fg: "#ffffff" },
+  { bg: "#ffd2b8", fg: "#1d0902" },
 ];
 
+const SHORT: Record<string, string> = {
+  "Electronics and hardware": "Hardware",
+  Communication: "Comms",
+};
+
+// Every skill from the résumé, with its group as the small caption
+const TILES = skills.flatMap((g) =>
+  g.items.map((name) => ({ name, group: SHORT[g.group] ?? g.group })),
+);
+
+// Longer names get smaller type so they stay inside the circle
+function nameSize(name: string) {
+  if (name.length <= 5) return 22;
+  if (name.length <= 9) return 17;
+  if (name.length <= 13) return 14;
+  return 12.5;
+}
+
 /**
- * Cards that pop out along the cursor path while it moves over the parent
- * section, then fade away (fine pointers only).
+ * Round badges that pop out along the cursor path while it moves over the
+ * parent section, then fade away (fine pointers only). One badge per skill.
  */
 export default function ImageTrail() {
   const ref = useRef<HTMLDivElement>(null);
@@ -42,15 +64,16 @@ export default function ImageTrail() {
       lx = x;
       ly = y;
       const el = items[idx++ % items.length];
-      const rot = (Math.random() - 0.5) * 16;
+      const rot = (Math.random() - 0.5) * 18;
+      const at = `translate(${x - SIZE / 2}px, ${y - SIZE / 2}px) rotate(${rot}deg)`;
       el.style.transition = "none";
       el.style.zIndex = String(z++);
       el.style.opacity = "1";
-      el.style.transform = `translate(${x - 47}px, ${y - 60}px) rotate(${rot}deg) scale(0.6)`;
+      el.style.transform = `${at} scale(0.5)`;
       void el.offsetWidth;
       el.style.transition =
         "transform 0.7s cubic-bezier(0.3,0.72,0.12,1), opacity 0.6s ease 0.45s";
-      el.style.transform = `translate(${x - 47}px, ${y - 60}px) rotate(${rot}deg) scale(1)`;
+      el.style.transform = `${at} scale(1)`;
       clearTimeout(timers.get(el));
       timers.set(
         el,
@@ -70,20 +93,32 @@ export default function ImageTrail() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
-      {TILES.map((tile) => (
-        <div
-          key={tile.t}
-          className="trail-item flex h-[119px] w-[95px] flex-col justify-between rounded-[10px] p-2.5 shadow-[0_14px_30px_rgba(14,14,14,0.18)]"
-          style={{ background: tile.bg, color: tile.fg }}
-        >
-          <span className="font-mono text-[9px] uppercase opacity-70">
-            Stack
-          </span>
-          <span className="text-[18px] font-semibold tracking-[-0.04em]">
-            {tile.t}
-          </span>
-        </div>
-      ))}
+      {TILES.map((tile, i) => {
+        const c = PALETTE[i % PALETTE.length];
+        return (
+          <div
+            key={tile.name}
+            className="trail-item flex flex-col items-center justify-center gap-1 rounded-full text-center shadow-[0_14px_30px_rgba(14,14,14,0.18)]"
+            style={{
+              width: SIZE,
+              height: SIZE,
+              padding: 14,
+              background: c.bg,
+              color: c.fg,
+            }}
+          >
+            <span className="font-mono text-[8.5px] uppercase tracking-[0.1em] opacity-65">
+              {tile.group}
+            </span>
+            <span
+              className="font-semibold leading-[1.05] tracking-[-0.03em]"
+              style={{ fontSize: nameSize(tile.name) }}
+            >
+              {tile.name}
+            </span>
+          </div>
+        );
+      })}
     </div>
   );
 }

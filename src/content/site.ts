@@ -83,30 +83,39 @@ export const hero = {
 export const about =
   "Embedded Systems Engineer at Meen Motors, where I own the embedded systems on an electric vehicle prototype: the ECU firmware, the PCBs it runs on, the power system and the harness bring-up. I like work that sits between hardware and software: firmware that has to be safe by default, boards I can hold in my hand, and tools that make hardware easier to test. Alongside that I run Vara, a small studio that builds booking software and websites for hospitality clients, and I publish open-source developer tools.";
 
-export const skills: { group: string; items: string }[] = [
+// Straight from the resume's Skills section (spoken languages are in About).
+export const skills: { group: string; items: string[] }[] = [
   {
-    group: "Firmware",
-    items:
-      "C and C++ (modular, PlatformIO), Arduino framework, ESP-IDF, Zephyr RTOS, ESP32 and ESP32-S3, Teensy 4.1; hardware watchdog recovery; USB serial protocols; structured telemetry",
+    group: "Embedded",
+    items: [
+      "Teensy 4.1",
+      "ESP32",
+      "Arduino",
+      "PlatformIO",
+      "ESP-IDF",
+      "Zephyr RTOS",
+    ],
+  },
+  { group: "Languages", items: ["C", "C++", "Python"] },
+  {
+    group: "Electronics and hardware",
+    items: [
+      "Digital electronics",
+      "Analog electronics",
+      "Power electronics",
+      "KiCad",
+      "PCB design",
+      "Schematic design",
+      "Soldering",
+      "FreeCAD",
+      "Enclosure design",
+    ],
   },
   {
-    group: "Buses and peripherals",
-    items: "UART, I2C, SPI, USB CDC, BLE, Wi-Fi",
+    group: "Communication",
+    items: ["UART", "SPI", "I2C", "USB", "BLE", "Wi-Fi"],
   },
-  {
-    group: "Hardware",
-    items:
-      "KiCad schematic and PCB design, hand soldering, FreeCAD enclosures, bench bring-up and debugging, BOM and sourcing, power electronics",
-  },
-  {
-    group: "Tooling",
-    items: "Git, Docker, Linux (Ubuntu), Python serial and flashing tools",
-  },
-  {
-    group: "Web and apps",
-    items:
-      "Python, TypeScript and JavaScript, React, Node and Express, MongoDB, FastAPI, Next.js",
-  },
+  { group: "Systems", items: ["Linux", "Embedded Linux", "Raspberry Pi"] },
 ];
 
 export const experience: {
@@ -447,26 +456,14 @@ export const heroPanel = {
 };
 
 export const statement = {
-  lines: ["Boards, firmware and", "the vehicles they run in."],
+  lines: ["If it has a processor and", "a job to do, I can build it."],
   dim: "That's my work.",
 };
-
-export const platforms: { name: string; kind: string; embedded: boolean }[] = [
-  { name: "ESP32", kind: "mcu", embedded: true },
-  { name: "Teensy", kind: "mcu", embedded: true },
-  { name: "Zephyr", kind: "rtos", embedded: true },
-  { name: "PlatformIO", kind: "firmware", embedded: true },
-  { name: "KiCad", kind: "pcb", embedded: true },
-  { name: "Python", kind: "tools", embedded: false },
-  { name: "React", kind: "web", embedded: false },
-  { name: "Next.js", kind: "web", embedded: false },
-  { name: "FastAPI", kind: "api", embedded: false },
-];
 
 export const pillars = [
   {
     title: "What I do",
-    text: "Firmware for ESP32 and Teensy boards, KiCad circuit boards from schematic to bring-up, and vehicle electronics. I also build web apps, booking software and developer tools.",
+    text: "Embedded firmware on Teensy 4.1 and ESP32 in C, C++ and Python, with PlatformIO, ESP-IDF and Zephyr RTOS. KiCad schematics and PCBs, analog and power electronics, soldering and FreeCAD enclosures. UART, SPI, I2C, USB and BLE.",
   },
   {
     title: "Who it's for",

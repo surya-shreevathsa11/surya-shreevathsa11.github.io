@@ -11,6 +11,7 @@ import Loader from "@/components/Loader";
 import Process from "@/components/Process";
 import SectionHead from "@/components/SectionHead";
 import ServicesList from "@/components/ServicesList";
+import Skills from "@/components/Skills";
 import SiteHeader from "@/components/SiteHeader";
 import Works from "@/components/Works";
 import StarPattern from "@/components/StarPattern";
@@ -25,11 +26,11 @@ import {
   experience,
   identity,
   pillars,
-  platforms,
   portrait,
   serviceShort,
   services,
   servicesIntro,
+  skills,
   statement,
   tools,
 } from "@/content/site";
@@ -94,28 +95,17 @@ export default function Home() {
             </InView>
 
             <InView className="mt-12 flex flex-wrap gap-2.5">
-              {platforms.map((p, i) => (
-                <span
-                  key={p.name}
-                  className={`rv inline-flex h-[46px] items-center gap-2.5 rounded-full border pl-3.5 pr-[18px] text-[14.5px] font-[560] ${
-                    p.embedded
-                      ? "border-ink/30 bg-white"
-                      : "border-line bg-transparent text-ink/70"
-                  }`}
-                  style={{ transitionDelay: `${i * 0.04}s` }}
-                >
+              {skills
+                .flatMap((g) => g.items)
+                .map((name, i) => (
                   <span
-                    aria-hidden="true"
-                    className="grid size-[18px] place-items-center rounded-full bg-ink text-[8px] font-bold text-white"
+                    key={name}
+                    className="rv inline-flex h-[40px] items-center rounded-full border border-ink/25 bg-white px-4 text-[14px] font-[560]"
+                    style={{ transitionDelay: `${i * 0.025}s` }}
                   >
-                    {p.name[0]}
+                    {name}
                   </span>
-                  {p.name}
-                  <span className="font-mono text-[12px] font-normal italic text-dim">
-                    {p.kind}
-                  </span>
-                </span>
-              ))}
+                ))}
             </InView>
 
             <InView className="mt-16 grid border-t border-ink/80 md:grid-cols-3">
@@ -170,6 +160,7 @@ export default function Home() {
             }
           />
           <ServicesList />
+          <Skills />
         </section>
 
         <Process />
@@ -225,7 +216,6 @@ export default function Home() {
           className="wrap pb-28"
         >
           <span id="experience" className="block" aria-hidden="true" />
-          <span id="skills" className="block" aria-hidden="true" />
           <span id="education" className="block" aria-hidden="true" />
           <SectionHead
             id="resume-heading"
