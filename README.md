@@ -33,27 +33,15 @@ One-time setup:
 
 1. Create a public repository named `surya-shreevathsa11.github.io`. That name makes GitHub Pages serve the site at the root, `https://surya-shreevathsa11.github.io/`.
 2. In the repository, go to Settings, Pages, and set Source to **GitHub Actions**.
-3. Optional: add the repository variable `NEXT_PUBLIC_SITE_URL` (Settings, Secrets and variables, Actions, Variables) once you have a custom domain, for example `https://suryashreevathsa.qd.je`. Without it, the build uses `https://surya-shreevathsa11.github.io`. The value must be an origin: `https://`, no path.
+3. The site is served from GitHub Pages only. The build uses `https://surya-shreevathsa11.github.io` for canonical, Open Graph and sitemap URLs. To override it (for example for a preview), set the repository variable `NEXT_PUBLIC_SITE_URL` to an origin: `https://`, no path.
 
 The build uses Node 22 from `.nvmrc`. The post-build SEO check imports `src/content/site.ts` with Node's built-in TypeScript support, so it needs Node 22.18 or newer.
 
 GitHub Pages cannot set custom response headers, so the security headers from the earlier `vercel.json` do not apply. The `llms.txt` file is served as `text/plain` from its `.txt` extension.
 
-## Custom domain from DigitalPlat FreeDomain
+## Domain
 
-The live domain is `suryashreevathsa.qd.je`, registered with DigitalPlat FreeDomain on the free domain slot. Its DNS records are managed in the DigitalPlat dashboard (Domains, the domain, DNS), not in Cloudflare.
-
-Records on the domain (all managed in DigitalPlat):
-- `A` for `@` to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`
-- `CNAME` for `www` to `surya-shreevathsa11.github.io.` (note the trailing dot, so the editor does not append the domain)
-
-The custom domain is set in two places, and both must match:
-- `public/CNAME` contains `suryashreevathsa.qd.je`, so GitHub Pages serves the site from that name.
-- The repository variable `NEXT_PUBLIC_SITE_URL` is `https://suryashreevathsa.qd.je`, so canonical, Open Graph and sitemap URLs use it.
-
-Check the records from public DNS with `dig A suryashreevathsa.qd.je` and `dig CNAME www.suryashreevathsa.qd.je`. Once the site serves HTTPS, enable **Enforce HTTPS** under Settings, Pages.
-
-Free domains can be flagged by some spam filters and may look less credible to some recruiters, so keep `surya-shreevathsa11.github.io` as a fallback and check email deliverability if you use the domain for mail.
+There is no custom domain. `suryashreevathsa.qd.je` was tried and dropped in December 2026 because GitHub could not issue its HTTPS certificate. If a custom domain is added later, add a `public/CNAME` file with the name and set `NEXT_PUBLIC_SITE_URL` to the new origin so canonical, Open Graph and sitemap URLs follow.
 
 ## SEO and structured data
 

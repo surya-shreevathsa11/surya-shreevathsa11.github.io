@@ -6,6 +6,7 @@ import {
   seo,
   services,
   siteCreated,
+  skills,
 } from "@/content/site";
 import { siteUrl } from "@/lib/site-url";
 
@@ -42,6 +43,28 @@ export function buildStructuredData(): Json {
   const personId = `${siteUrl}/#person`;
   const websiteId = `${siteUrl}/#website`;
   const university = education[0]?.org;
+  const portraitId = `${siteUrl}/#portrait`;
+  const ogImageId = `${siteUrl}/#og-image`;
+
+  const portrait: Json = {
+    "@type": "ImageObject",
+    "@id": portraitId,
+    url: `${siteUrl}${identity.photo}`,
+    contentUrl: `${siteUrl}${identity.photo}`,
+    width: 750,
+    height: 1000,
+    caption: identity.photoAlt,
+  };
+
+  const shareImage: Json = {
+    "@type": "ImageObject",
+    "@id": ogImageId,
+    url: `${siteUrl}/og.png`,
+    contentUrl: `${siteUrl}/og.png`,
+    width: 1200,
+    height: 630,
+    caption: `${identity.name}, ${identity.role}`,
+  };
 
   const person: Json = {
     "@type": "Person",
@@ -51,10 +74,13 @@ export function buildStructuredData(): Json {
     jobTitle: identity.role,
     description: seo.summary,
     url: `${siteUrl}/`,
-    image: `${siteUrl}/surya-portrait.jpg`,
+    image: { "@id": portraitId },
+    knowsLanguage: ["en", "kn", "hi"],
     email: identity.email,
     sameAs: [identity.linkedin, identity.github],
-    knowsAbout: seo.knowsAbout,
+    knowsAbout: [
+      ...new Set([...seo.knowsAbout, ...skills.flatMap((g) => g.items)]),
+    ],
     worksFor: { "@type": "Organization", name: "Meen Motors" },
     makesOffer: services.map((s) => ({
       "@type": "Offer",
@@ -87,6 +113,8 @@ export function buildStructuredData(): Json {
     dateCreated: siteCreated,
     dateModified: contentUpdated,
     inLanguage: "en",
+    primaryImageOfPage: { "@id": ogImageId },
+    thumbnailUrl: `${siteUrl}/og.png`,
   };
 
   const serviceNodes: Json[] = services.map((s) => ({
@@ -112,7 +140,15 @@ export function buildStructuredData(): Json {
 
   return clean({
     "@context": "https://schema.org",
-    "@graph": [website, profilePage, person, ...serviceNodes, faqPage],
+    "@graph": [
+      website,
+      profilePage,
+      person,
+      portrait,
+      shareImage,
+      ...serviceNodes,
+      faqPage,
+    ],
   });
 }
 

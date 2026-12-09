@@ -7,6 +7,7 @@ import {
   projects,
   seo,
   services,
+  skills,
 } from "@/content/site";
 import { siteUrl } from "@/lib/site-url";
 
@@ -29,6 +30,9 @@ export function GET() {
     ...experience.map((e) => `- ${e.title}, ${e.org} (${e.dates})`),
     ...education.map((e) => `- ${e.title}, ${e.org} (${e.dates})`),
     "",
+    "## Skills",
+    ...skills.map((g) => `- ${g.group}: ${g.items.join(", ")}`),
+    "",
     "## What I can do",
     ...services.map((s) => `- ${s.title}: ${s.description}`),
     "",
@@ -45,6 +49,12 @@ export function GET() {
     "",
     "## FAQ",
     ...faq.map((f) => `- ${f.q} ${f.a}`),
+    "",
+    "## Links",
+    `- [Portfolio](${siteUrl}/): the whole site on one page`,
+    `- [Resume (PDF)](${siteUrl}${identity.resumeHref})`,
+    `- [LinkedIn](${identity.linkedin})`,
+    `- [GitHub](${identity.github})`,
     "",
     "## Contact",
     `- Website: ${siteUrl}/`,
